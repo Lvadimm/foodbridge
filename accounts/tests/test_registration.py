@@ -40,3 +40,14 @@ def test_passwords_must_match(client):
 
     assert response.status_code == 200
     assert not User.objects.exists()
+
+
+def test_new_donor_can_log_in_straight_away(client):
+    client.post(reverse("accounts:register_donor"), VALID_DONOR)
+    response = client.post(
+        reverse("accounts:login"),
+        {"email": "orders@kirkstallbakery.co.uk", "password": "crusty-loaf-42"},
+    )
+
+    assert response.status_code == 302
+    assert "_auth_user_id" in client.session
