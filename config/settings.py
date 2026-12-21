@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # FoodBridge apps
     "core",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -80,3 +81,6 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Set before the first migration, changing it later is painful.
+AUTH_USER_MODEL = "accounts.User"
