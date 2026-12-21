@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}My listings · FoodBridge{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-3">My listings</h1>
+
+  <ul>
+    {% for listing in listings %}
+      <li>
+        <a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
+        ({{ listing.get_status_display }})
+      </li>
+    {% empty %}
+      <li>You haven't listed anything yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
