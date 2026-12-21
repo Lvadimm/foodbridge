@@ -12,7 +12,7 @@ def available_listings(now=None):
     ).select_related("donor")
 
 
-def search_listings(queryset, keyword="", area=""):
+def search_listings(queryset, keyword="", area="", category="", deadline_before=None):
     keyword = keyword.strip()
     area = area.strip()
 
@@ -21,4 +21,8 @@ def search_listings(queryset, keyword="", area=""):
     if area:
         # Postcodes are matched from the start, so "LS6" finds "LS6 1AB" but not "WLS6".
         queryset = queryset.filter(postcode__istartswith=area)
+    if category in Listing.Category.values:
+        queryset = queryset.filter(category=category)
+    if deadline_before:
+        queryset = queryset.filter(collection_deadline__date__lte=deadline_before)
     return queryset
