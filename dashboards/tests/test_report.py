@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
-from dashboards.reports import donation_rows
+from dashboards.reports import donation_rows, totals
 from listings.models import Listing
 
 pytestmark = pytest.mark.django_db
@@ -64,3 +64,31 @@ def test_filter_by_date_range(admin_user, donor):
     week_ago = (timezone.now() - timedelta(days=7)).date()
     rows = donation_rows(date_from=week_ago)
     assert [row.title for row in rows] == ["New"]
+
+
+def test_totals_match_the_data(admin_user, donor):
+    add_listing(donor, "Bread")
+    add_listing(donor, "Rolls")
+    add_listing(donor, "Milk", category=Listing.Category.DAIRY, status=Listing.Status.COLLECTED)
+
+    result = totals(donation_rows())
+
+    assert result["listings"] == 3
+    by_status = {row["label"]: row for row in result["by_status"]}
+    assert by_status["Available"]["count"] == 2
+    assert by_status["Available"]["quantity"] == 10
+    assert by_status["Collected"]["count"] == 1
+    assert by_status["Expired"]["count"] == 0
+    assert result["by_category"][0] == {"label": "Bakery", "count": 2, "quantity": 10}
+
+
+def test_csv_export(client, admin_user, donor):
+    add_listing(donor, "Bread")
+    client.force_login(admin_user)
+
+    response = client.get(reverse("dashboards:report"), {"format": "csv"})
+
+    assert response["Content-Type"] == "text/csv"
+    lines = response.content.decode().strip().splitlines()
+    assert lines[0].startswith("Listed,Donor,Food")
+    assert "Kirkstall Bakery,Bread,Bakery,5,items,Available" in lines[1]
