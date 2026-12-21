@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load foodbridge %}
 
 {% block title %}Available food · FoodBridge{% endblock %}
 
@@ -38,6 +39,7 @@
       <div class="card-body">
         <h2 class="h6 mb-1">
           <a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
+          {% status_badge listing %}
         </h2>
         <div class="small text-muted">
           {{ listing.get_category_display }} · {{ listing.quantity }} {{ listing.unit }}
