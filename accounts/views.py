@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
-from .forms import LoginForm
+from .forms import DonorSignUpForm, LoginForm
 
 # Temporary: one hard-coded account so the login page can be built and tested
 # before registration is ready. Replaced by real users in the database next.
@@ -34,3 +34,14 @@ def login_view(request):
 def logout_view(request):
     request.session.flush()
     return redirect("home")
+
+
+def register_donor(request):
+    form = DonorSignUpForm(request.POST or None)
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Your donor account has been created. You can now log in.")
+        return redirect("accounts:login")
+
+    return render(request, "accounts/register.html", {"form": form, "title": "Register as a donor"})
