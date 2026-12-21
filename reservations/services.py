@@ -81,6 +81,26 @@ def cancel_reservation(reservation, user, now=None):
     return reservation
 
 
+@transaction.atomic
+def mark_collected(reservation, donor, now=None):
+    now = now or timezone.now()
+    listing = reservation.listing
+    if listing.donor != donor:
+        raise NotAllowed("Only the donor who listed this food can mark it collected.")
+    if reservation.status != Reservation.Status.ACTIVE:
+        raise NotAllowed("Only an active reservation can be marked collected.")
+    if listing.collection_deadline <= now:
+        raise ListingExpired()
+
+    reservation.status = Reservation.Status.COLLECTED
+    reservation.collected_at = now
+    reservation.save(update_fields=["status", "collected_at"])
+
+    listing.status = Listing.Status.COLLECTED
+    listing.save(update_fields=["status", "updated_at"])
+    return reservation
+
+
 def expire_overdue_listings(now=None):
     """Mark every available or reserved listing past its deadline as expired."""
     now = now or timezone.now()
