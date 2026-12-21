@@ -6,7 +6,8 @@ from accounts.models import User
 from listings.models import Listing
 
 from .forms import ReserveForm
-from .services import ReservationError, reserve_listing
+from .models import Reservation
+from .services import ReservationError, cancel_reservation, reserve_listing
 
 
 @role_required(User.Role.RECIPIENT)
@@ -33,3 +34,21 @@ def reserve(request, listing_pk):
 def my_reservations(request):
     reservations = request.user.reservations.select_related("listing", "listing__donor")
     return render(request, "reservations/my_reservations.html", {"reservations": reservations})
+
+
+@role_required(User.Role.RECIPIENT)
+def cancel(request, pk):
+    reservation = get_object_or_404(Reservation, pk=pk, recipient=request.user)
+
+    if request.method == "POST":
+        try:
+            cancel_reservation(reservation, request.user)
+        except ReservationError as error:
+            messages.error(request, str(error))
+        else:
+            messages.success(
+                request, "Reservation cancelled. The food is available to others again."
+            )
+        return redirect("reservations:mine")
+
+    return render(request, "reservations/confirm_cancel.html", {"reservation": reservation})
