@@ -8,12 +8,16 @@ This is the team project for SWE6301 Agile Programming.
 
 ## Team
 
-| Name   | Role                     | Area                                   |
-|--------|--------------------------|----------------------------------------|
-| Vadim  | Scrum Master, developer  | Project setup, CI, accounts, admin     |
-| Vasile | Product Owner, developer | Listings, search and filters           |
-| Bogdan | Quality lead, developer  | Reservations, expiry, collection       |
-| Alin   | UX and demo lead         | Layout, dashboards, status badges      |
+| Name   | Scrum role       | Area                                |
+|--------|------------------|-------------------------------------|
+| Vadim  | Scrum Master     | Project setup, CI, accounts, admin  |
+| Vasile | Product Owner    | Listings, search and filters        |
+| Bogdan | Quality lead     | Reservations, expiry, collection    |
+| Alin   | UX and demo lead | Layout, dashboards, status badges   |
+
+Vasile, Bogdan and Alin's roles are played by AI agents in sprint ceremonies,
+agreed with the tutor. All code is committed by Vadim; each pull request says
+which area and role it was built for. See [docs/sprints](docs/sprints/README.md).
 
 ## Running it locally
 
