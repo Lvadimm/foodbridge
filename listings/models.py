@@ -40,3 +40,7 @@ class Listing(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def can_be_edited(self):
+        return self.status == self.Status.AVAILABLE

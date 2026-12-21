@@ -22,6 +22,13 @@
           <dd class="col-sm-9">{{ listing.description|linebreaksbr }}</dd>
         {% endif %}
       </dl>
+
+      {% if listing.donor == user and listing.can_be_edited %}
+        <div class="mt-3">
+          <a class="btn btn-outline-secondary btn-sm" href="{% url 'listings:edit' listing.pk %}">Edit</a>
+          <a class="btn btn-outline-danger btn-sm" href="{% url 'listings:withdraw' listing.pk %}">Withdraw</a>
+        </div>
+      {% endif %}
     </div>
   </div>
 {% endblock %}
