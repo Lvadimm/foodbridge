@@ -1,0 +1,9 @@
+# Decision log
+
+| Date        | Decision | Why | Decided by |
+|-------------|----------|-----|------------|
+| 21 Dec 2026 | Build in Python with Django 6.1, server-rendered templates and Bootstrap | Login, admin, ORM and test client come built in, which saves time on a five week MVP | Vadim |
+| 21 Dec 2026 | Test with pytest and pytest-django, acceptance tests with pytest-bdd | One command runs everything, locally and in CI | Vadim |
+| 21 Dec 2026 | Git flow: `main` for releases, `develop` for integration, one branch per story | Keeps each story reviewable on its own and shows how the work grew | Vadim |
+| 21 Dec 2026 | Team roles for Vasile, Bogdan and Alin played by AI agents, clearly labelled | They can't attend because of distance; agreed with the tutor in class | Vadim, with tutor |
+| 21 Dec 2026 | Users log in with email, not a username | Donors and charities know their email; one less thing to remember | Vadim |
