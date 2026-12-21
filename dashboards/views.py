@@ -4,6 +4,7 @@ from django.shortcuts import render
 from accounts.decorators import role_required
 from accounts.models import User
 from listings.models import Listing
+from reservations.models import Reservation
 from reservations.services import expire_overdue_listings
 
 
@@ -24,3 +25,18 @@ def donor_dashboard(request):
         "counts": {status: counts.get(status, 0) for status in Listing.Status.values},
     }
     return render(request, "dashboards/donor.html", context)
+
+
+@role_required(User.Role.RECIPIENT)
+def recipient_dashboard(request):
+    expire_overdue_listings()
+
+    reservations = request.user.reservations.select_related("listing", "listing__donor")
+    context = {
+        "upcoming": reservations.filter(status=Reservation.Status.ACTIVE).order_by(
+            "listing__collection_deadline"
+        ),
+        "collected_count": reservations.filter(status=Reservation.Status.COLLECTED).count(),
+        "past": reservations.exclude(status=Reservation.Status.ACTIVE).order_by("-created_at")[:10],
+    }
+    return render(request, "dashboards/recipient.html", context)
