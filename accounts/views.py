@@ -5,6 +5,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .forms import DonorSignUpForm, LoginForm, RecipientSignUpForm
+from .models import User
 
 
 def login_view(request):
@@ -21,9 +22,18 @@ def login_view(request):
             messages.success(request, f"Welcome back, {user}.")
             return redirect(_safe_next_url(request) or "home")
 
-        form.add_error(None, "Email or password is incorrect.")
+        if _is_suspended(form.cleaned_data["email"], form.cleaned_data["password"]):
+            form.add_error(None, "This account has been suspended. Please contact FoodBridge.")
+        else:
+            form.add_error(None, "Email or password is incorrect.")
 
     return render(request, "accounts/login.html", {"form": form})
+
+
+def _is_suspended(email, password):
+    """True only for a correct password on a deactivated account."""
+    user = User.objects.filter(email__iexact=email, is_active=False).first()
+    return user is not None and user.check_password(password)
 
 
 def _safe_next_url(request):
