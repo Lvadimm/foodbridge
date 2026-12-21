@@ -1,10 +1,19 @@
 import pytest
 from django.urls import reverse
 
-from accounts.views import TEST_USER
+from accounts.models import User
 
-# Sessions are stored in the database, so these tests need it.
 pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture
+def donor():
+    return User.objects.create_user(
+        username="donor@example.com",
+        email="donor@example.com",
+        password="pass12345",
+        organisation_name="Test Bakery",
+    )
 
 
 def test_login_page_shows_form(client):
@@ -14,32 +23,43 @@ def test_login_page_shows_form(client):
     assert b"Log in" in response.content
 
 
-def test_correct_details_log_the_user_in(client):
+def test_registered_user_can_log_in(client, donor):
     response = client.post(
-        reverse("accounts:login"),
-        {"email": TEST_USER["email"], "password": TEST_USER["password"]},
+        reverse("accounts:login"), {"email": "donor@example.com", "password": "pass12345"}
     )
 
     assert response.status_code == 302
-    assert client.session["user_role"] == "donor"
+    assert int(client.session["_auth_user_id"]) == donor.pk
 
 
-def test_wrong_password_shows_error(client):
+def test_email_is_not_case_sensitive(client, donor):
+    client.post(reverse("accounts:login"), {"email": "Donor@Example.com", "password": "pass12345"})
+
+    assert int(client.session["_auth_user_id"]) == donor.pk
+
+
+def test_wrong_password_shows_error(client, donor):
     response = client.post(
-        reverse("accounts:login"),
-        {"email": TEST_USER["email"], "password": "wrong"},
+        reverse("accounts:login"), {"email": "donor@example.com", "password": "wrong"}
     )
 
     assert response.status_code == 200
     assert b"Email or password is incorrect" in response.content
-    assert "user_role" not in client.session
+    assert "_auth_user_id" not in client.session
 
 
-def test_logout_clears_session(client):
-    client.post(
-        reverse("accounts:login"),
-        {"email": TEST_USER["email"], "password": TEST_USER["password"]},
+def test_unknown_email_shows_same_error(client):
+    response = client.post(
+        reverse("accounts:login"), {"email": "nobody@example.com", "password": "pass12345"}
     )
-    client.get(reverse("accounts:logout"))
 
-    assert "user_role" not in client.session
+    assert b"Email or password is incorrect" in response.content
+
+
+def test_logout_needs_post(client, donor):
+    client.force_login(donor)
+
+    assert client.get(reverse("accounts:logout")).status_code == 405
+
+    client.post(reverse("accounts:logout"))
+    assert "_auth_user_id" not in client.session
