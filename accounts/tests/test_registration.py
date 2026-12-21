@@ -51,3 +51,26 @@ def test_new_donor_can_log_in_straight_away(client):
 
     assert response.status_code == 302
     assert "_auth_user_id" in client.session
+
+
+def test_recipient_can_register(client):
+    data = {**VALID_DONOR, "organisation_name": "St Anne's Food Bank", "email": "hi@stannes.org"}
+    response = client.post(reverse("accounts:register_recipient"), data)
+
+    assert response.status_code == 302
+    user = User.objects.get(email="hi@stannes.org")
+    assert user.role == User.Role.RECIPIENT
+
+
+def test_role_cannot_be_forced_through_the_form(client):
+    data = {**VALID_DONOR, "role": User.Role.ADMIN}
+    client.post(reverse("accounts:register_donor"), data)
+
+    assert User.objects.get().role == User.Role.DONOR
+
+
+def test_register_page_offers_both_roles(client):
+    response = client.get(reverse("accounts:register"))
+
+    assert b"Register as a donor" in response.content
+    assert b"Register as a recipient" in response.content
