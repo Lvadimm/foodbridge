@@ -44,3 +44,12 @@ def test_new_listing_shows_on_available_page(client, donor, listing_data):
 
     response = client.get(reverse("listings:list"))
     assert b"12 loaves sourdough" in response.content
+
+
+def test_deadline_in_the_past_is_rejected(client, donor, listing_data):
+    client.force_login(donor)
+    data = {**listing_data, "collection_deadline": "2020-01-01T09:00"}
+    response = client.post(reverse("listings:create"), data)
+
+    assert b"must be in the future" in response.content
+    assert not Listing.objects.exists()
