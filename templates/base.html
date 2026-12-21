@@ -16,6 +16,10 @@
         {% if user.is_donor %}
           <a class="nav-link" href="{% url 'dashboards:donor' %}">My listings</a>
         {% endif %}
+        {% if user.role == "admin" or user.is_superuser %}
+          <a class="nav-link" href="{% url 'dashboards:report' %}">Reports</a>
+          <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+        {% endif %}
         {% if user.is_recipient %}
           <a class="nav-link" href="{% url 'dashboards:recipient' %}">My collections</a>
         {% endif %}

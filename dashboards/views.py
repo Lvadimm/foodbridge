@@ -7,6 +7,8 @@ from listings.models import Listing
 from reservations.models import Reservation
 from reservations.services import expire_overdue_listings
 
+from .reports import donation_rows
+
 
 @role_required(User.Role.DONOR)
 def donor_dashboard(request):
@@ -40,3 +42,8 @@ def recipient_dashboard(request):
         "past": reservations.exclude(status=Reservation.Status.ACTIVE).order_by("-created_at")[:10],
     }
     return render(request, "dashboards/recipient.html", context)
+
+
+@role_required(User.Role.ADMIN)
+def donation_report(request):
+    return render(request, "dashboards/report.html", {"rows": donation_rows()})

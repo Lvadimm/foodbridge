@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Donation report · FoodBridge{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-3">Donation report</h1>
+
+  <table class="table table-sm bg-white">
+    <thead>
+      <tr>
+        <th>Listed</th><th>Donor</th><th>Food</th><th>Category</th>
+        <th class="text-end">Quantity</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for listing in rows %}
+        <tr>
+          <td>{{ listing.created_at|date:"d M Y" }}</td>
+          <td>{{ listing.donor }}</td>
+          <td>{{ listing.title }}</td>
+          <td>{{ listing.get_category_display }}</td>
+          <td class="text-end">{{ listing.quantity }} {{ listing.unit }}</td>
+          <td>{{ listing.get_status_display }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-muted">No donations yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
