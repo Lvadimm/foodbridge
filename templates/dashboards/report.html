@@ -5,6 +5,29 @@
 {% block content %}
   <h1 class="h4 mb-3">Donation report</h1>
 
+  <form class="row g-2 mb-3" method="get">
+    <div class="col-md-3">
+      <label class="form-label small" for="from">Listed from</label>
+      <input class="form-control" type="date" id="from" name="from" value="{{ params.from }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small" for="to">Listed to</label>
+      <input class="form-control" type="date" id="to" name="to" value="{{ params.to }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small" for="category">Category</label>
+      <select class="form-select" id="category" name="category">
+        <option value="">All</option>
+        {% for value, label in categories %}
+          <option value="{{ value }}"{% if value == params.category %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <button class="btn btn-outline-success w-100" type="submit">Apply</button>
+    </div>
+  </form>
+
   <table class="table table-sm bg-white">
     <thead>
       <tr>

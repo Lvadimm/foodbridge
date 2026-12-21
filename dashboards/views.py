@@ -1,5 +1,6 @@
 from django.db.models import Count
 from django.shortcuts import render
+from django.utils.dateparse import parse_date
 
 from accounts.decorators import role_required
 from accounts.models import User
@@ -46,4 +47,14 @@ def recipient_dashboard(request):
 
 @role_required(User.Role.ADMIN)
 def donation_report(request):
-    return render(request, "dashboards/report.html", {"rows": donation_rows()})
+    filters = {
+        "date_from": parse_date(request.GET.get("from", "")),
+        "date_to": parse_date(request.GET.get("to", "")),
+        "category": request.GET.get("category", ""),
+    }
+    context = {
+        "rows": donation_rows(**filters),
+        "categories": Listing.Category.choices,
+        "params": request.GET,
+    }
+    return render(request, "dashboards/report.html", context)

@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
+from dashboards.reports import donation_rows
 from listings.models import Listing
 
 pytestmark = pytest.mark.django_db
@@ -45,3 +46,21 @@ def test_report_is_admin_only(client, who, request):
     client.force_login(request.getfixturevalue(who))
 
     assert client.get(reverse("dashboards:report")).status_code == 403
+
+
+def test_filter_by_category(admin_user, donor):
+    add_listing(donor, "Bread")
+    add_listing(donor, "Milk", category=Listing.Category.DAIRY)
+
+    rows = donation_rows(category="dairy")
+    assert [row.title for row in rows] == ["Milk"]
+
+
+def test_filter_by_date_range(admin_user, donor):
+    old = add_listing(donor, "Old")
+    Listing.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=10))
+    add_listing(donor, "New")
+
+    week_ago = (timezone.now() - timedelta(days=7)).date()
+    rows = donation_rows(date_from=week_ago)
+    assert [row.title for row in rows] == ["New"]
