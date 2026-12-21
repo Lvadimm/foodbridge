@@ -63,3 +63,21 @@ def test_logout_needs_post(client, donor):
 
     client.post(reverse("accounts:logout"))
     assert "_auth_user_id" not in client.session
+
+
+def test_login_returns_to_the_page_that_asked_for_it(client, donor):
+    response = client.post(
+        reverse("accounts:login") + "?next=/listings/new/",
+        {"email": "donor@example.com", "password": "pass12345", "next": "/listings/new/"},
+    )
+
+    assert response.url == "/listings/new/"
+
+
+def test_login_ignores_next_pointing_to_another_site(client, donor):
+    response = client.post(
+        reverse("accounts:login"),
+        {"email": "donor@example.com", "password": "pass12345", "next": "https://evil.example/"},
+    )
+
+    assert response.url == reverse("home")
