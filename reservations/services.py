@@ -19,33 +19,44 @@ class NotAllowed(ReservationError):
     pass
 
 
+class ListingExpired(ReservationError):
+    def __init__(self):
+        super().__init__("This listing has expired and can no longer be reserved.")
+
+
 class AlreadyReserved(ReservationError):
     def __init__(self):
         super().__init__("Sorry, this food has already been reserved by someone else.")
 
 
-@transaction.atomic
-def reserve_listing(listing, recipient, pickup_time):
+def reserve_listing(listing, recipient, pickup_time, now=None):
+    now = now or timezone.now()
     if not recipient.is_recipient:
         raise NotAllowed("Only recipient organisations can reserve food.")
 
-    # Re-read the listing with a row lock. The copy we were given may be out of date
-    # if someone else reserved it a moment ago. (SQLite ignores the lock, which is
-    # why the unique constraint below is the final safety net.)
-    listing = Listing.objects.select_for_update().get(pk=listing.pk)
-    if listing.status != Listing.Status.AVAILABLE:
-        raise AlreadyReserved()
+    # Expire outside the booking transaction, otherwise raising would roll it back.
+    if listing.collection_deadline <= now:
+        _expire(listing)
+        raise ListingExpired()
 
-    try:
-        with transaction.atomic():
-            reservation = Reservation.objects.create(
-                listing=listing, recipient=recipient, pickup_time=pickup_time
-            )
-    except IntegrityError:
-        raise AlreadyReserved() from None
+    with transaction.atomic():
+        # Re-read the listing with a row lock. The copy we were given may be out of
+        # date if someone else reserved it a moment ago. (SQLite ignores the lock,
+        # which is why the unique constraint below is the final safety net.)
+        listing = Listing.objects.select_for_update().get(pk=listing.pk)
+        if listing.status != Listing.Status.AVAILABLE:
+            raise AlreadyReserved()
 
-    listing.status = Listing.Status.RESERVED
-    listing.save(update_fields=["status", "updated_at"])
+        try:
+            with transaction.atomic():
+                reservation = Reservation.objects.create(
+                    listing=listing, recipient=recipient, pickup_time=pickup_time
+                )
+        except IntegrityError:
+            raise AlreadyReserved() from None
+
+        listing.status = Listing.Status.RESERVED
+        listing.save(update_fields=["status", "updated_at"])
     return reservation
 
 
@@ -62,6 +73,23 @@ def cancel_reservation(reservation, user, now=None):
     reservation.save(update_fields=["status", "cancelled_at"])
 
     listing = reservation.listing
-    listing.status = Listing.Status.AVAILABLE
+    if listing.collection_deadline <= now:
+        listing.status = Listing.Status.EXPIRED
+    else:
+        listing.status = Listing.Status.AVAILABLE
     listing.save(update_fields=["status", "updated_at"])
     return reservation
+
+
+def expire_overdue_listings(now=None):
+    """Mark every available or reserved listing past its deadline as expired."""
+    now = now or timezone.now()
+    return Listing.objects.filter(
+        status__in=[Listing.Status.AVAILABLE, Listing.Status.RESERVED],
+        collection_deadline__lte=now,
+    ).update(status=Listing.Status.EXPIRED, updated_at=now)
+
+
+def _expire(listing):
+    listing.status = Listing.Status.EXPIRED
+    listing.save(update_fields=["status", "updated_at"])

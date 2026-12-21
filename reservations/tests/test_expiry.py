@@ -5,7 +5,12 @@ from django.core.management import call_command
 from django.utils import timezone
 
 from listings.models import Listing
-from reservations.services import ListingExpired, expire_overdue_listings, reserve_listing
+from reservations.services import (
+    ListingExpired,
+    cancel_reservation,
+    expire_overdue_listings,
+    reserve_listing,
+)
 
 pytestmark = pytest.mark.django_db
 
@@ -72,3 +77,13 @@ def test_management_command(make_listing, capsys):
     call_command("expire_listings")
 
     assert "Expired 1 listing" in capsys.readouterr().out
+
+
+def test_cancelling_after_deadline_leaves_listing_expired(make_listing, recipient):
+    listing = make_listing(hours=2)
+    reservation = reserve_listing(listing, recipient, timezone.now())
+
+    cancel_reservation(reservation, recipient, now=timezone.now() + timedelta(hours=3))
+
+    listing.refresh_from_db()
+    assert listing.status == Listing.Status.EXPIRED
