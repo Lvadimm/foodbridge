@@ -7,3 +7,4 @@
 | 21 Dec 2026 | Git flow: `main` for releases, `develop` for integration, one branch per story | Keeps each story reviewable on its own and shows how the work grew | Vadim |
 | 21 Dec 2026 | Team roles for Vasile, Bogdan and Alin played by AI agents, clearly labelled | They can't attend because of distance; agreed with the tutor in class | Vadim, with tutor |
 | 21 Dec 2026 | Users log in with email, not a username | Donors and charities know their email; one less thing to remember | Vadim |
+| 21 Dec 2026 | Finish all features by 31 Dec instead of 10 Jan | Leaves two weeks in January for the individual reports, testing and demo practice | Vadim |
