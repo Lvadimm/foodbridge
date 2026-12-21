@@ -39,3 +39,29 @@ def test_recipient_cannot_open_donor_dashboard(client, recipient):
     client.force_login(recipient)
 
     assert client.get(reverse("dashboards:donor")).status_code == 403
+
+
+def test_counts_by_status(client, donor):
+    add_listing(donor, "A")
+    add_listing(donor, "B")
+    add_listing(donor, "C", status=Listing.Status.COLLECTED)
+    client.force_login(donor)
+
+    response = client.get(reverse("dashboards:donor"))
+
+    assert response.context["counts"] == {
+        "available": 2,
+        "reserved": 0,
+        "collected": 1,
+        "expired": 0,
+    }
+
+
+def test_dashboard_expires_overdue_listings(client, donor):
+    old = add_listing(donor, "Old soup", hours=-1)
+    client.force_login(donor)
+
+    client.get(reverse("dashboards:donor"))
+
+    old.refresh_from_db()
+    assert old.status == Listing.Status.EXPIRED
