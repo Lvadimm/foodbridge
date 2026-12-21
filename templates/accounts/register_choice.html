@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Register · FoodBridge{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-4">Create an account</h1>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">I have surplus food</h2>
+          <p>Shops, bakeries, restaurants and caterers who want to give food away.</p>
+          <a class="btn btn-success" href="{% url 'accounts:register_donor' %}">Register as a donor</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">We collect food</h2>
+          <p>Food banks, shelters, community kitchens and other charities.</p>
+          <a class="btn btn-outline-success" href="{% url 'accounts:register_recipient' %}">Register as a recipient</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
