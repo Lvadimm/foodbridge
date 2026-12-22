@@ -29,6 +29,10 @@
           <a class="btn btn-outline-danger btn-sm" href="{% url 'listings:withdraw' listing.pk %}">Withdraw</a>
         </div>
       {% endif %}
+
+      {% if user.is_recipient and listing.status == "available" %}
+        <a class="btn btn-success mt-3" href="{% url 'reservations:reserve' listing.pk %}">Reserve</a>
+      {% endif %}
     </div>
   </div>
 {% endblock %}

@@ -7,5 +7,6 @@ urlpatterns = [
     path("", core_views.home, name="home"),
     path("accounts/", include("accounts.urls")),
     path("listings/", include("listings.urls")),
+    path("reservations/", include("reservations.urls")),
     path("admin/", admin.site.urls),
 ]

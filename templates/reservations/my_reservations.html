@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}My reservations · FoodBridge{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-3">My reservations</h1>
+
+  {% for reservation in reservations %}
+    <div class="card mb-2">
+      <div class="card-body">
+        <h2 class="h6 mb-1">{{ reservation.listing.title }}</h2>
+        <div class="small text-muted">
+          {{ reservation.listing.donor }} · {{ reservation.listing.pickup_address }}
+          · pickup {{ reservation.pickup_time|date:"D j M, H:i" }}
+          · {{ reservation.get_status_display }}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">
+      No reservations yet. <a href="{% url 'listings:list' %}">Find available food</a>.
+    </p>
+  {% endfor %}
+{% endblock %}
