@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Withdraw listing · FoodBridge{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h5">Withdraw "{{ listing.title }}"?</h1>
+      <p>It will be removed and charities won't be able to see it any more.</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Withdraw listing</button>
+        <a class="btn btn-link" href="{% url 'listings:detail' listing.pk %}">Keep it</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

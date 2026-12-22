@@ -2,6 +2,23 @@
 
 All notable changes to FoodBridge, one entry per sprint release.
 
+## v0.3.0 - 22 Dec 2026 (Sprint 2)
+
+### Added
+- Donors can create, edit and withdraw listings (only while nobody has reserved them)
+- Available food page with keyword and postcode search, category and date filters
+- Recipients can reserve food with a pickup time and cancel their reservation
+- Only one active reservation per listing: status check, row lock and a database constraint
+- Coloured status badges on listings and reservations
+- Re-plan, Sprint 2 review and retro, Sprint 3 planning notes
+
+### Fixed
+- Listings with a collection deadline in the past are now rejected
+- Two charities could reserve the same listing in the first version of reservations
+
+### Known gaps
+- Listings don't expire on their own yet, and there are no dashboards (Sprint 3)
+
 ## v0.2.0 - 21 Dec 2026 (Sprint 1)
 
 ### Added

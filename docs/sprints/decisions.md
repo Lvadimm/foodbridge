@@ -7,3 +7,7 @@
 | 21 Dec 2026 | Git flow: `main` for releases, `develop` for integration, one branch per story | Keeps each story reviewable on its own and shows how the work grew | Vadim |
 | 21 Dec 2026 | Team roles for Vasile, Bogdan and Alin played by AI agents, clearly labelled | They can't attend because of distance; agreed with the tutor in class | Vadim, with tutor |
 | 21 Dec 2026 | Users log in with email, not a username | Donors and charities know their email; one less thing to remember | Vadim |
+| 21 Dec 2026 | Finish all features by 31 Dec instead of 10 Jan | Leaves two weeks in January for the individual reports, testing and demo practice | Vadim |
+| 21 Dec 2026 | Host the live demo on Render's free plan, not GitHub Pages | Pages only serves static sites; Render runs Django for free | Vadim |
+| 22 Dec 2026 | Render confirmed for the demo site | Compared with PythonAnywhere (manual updates, free apps expire after a month), Heroku (no free plan), Vercel (awkward fit for Django) and Supabase (database and login only, can't run Django) | Vadim |
+| 22 Dec 2026 | Close Sprint 2 and run Sprint 3 the same day | Sprint 2 finished early; frees January for reports and demo practice | Vadim |

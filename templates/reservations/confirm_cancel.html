@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel reservation · FoodBridge{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h5">Cancel your reservation for "{{ reservation.listing.title }}"?</h1>
+      <p>The food will go back on the list for other organisations.</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Cancel reservation</button>
+        <a class="btn btn-link" href="{% url 'reservations:mine' %}">Keep it</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
