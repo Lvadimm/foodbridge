@@ -4,14 +4,14 @@
 {% block title %}{{ listing.title }} · FoodBridge{% endblock %}
 
 {% block content %}
-  <a class="small text-decoration-none" href="{% url 'listings:list' %}"><i class="bi bi-arrow-left"></i> All available food</a>
+  <a class="small text-decoration-none" href="{% url 'listings:list' %}">{% icon "arrow-left" %} All available food</a>
 
   <div class="row g-4 mt-1">
     <div class="col-lg-8">
       <div class="fb-panel">
         <div class="d-flex justify-content-between align-items-start mb-3">
           <div>
-            <div class="eyebrow">{% category_icon listing.category %} {{ listing.get_category_display }}</div>
+            <div class="eyebrow">{{ listing.get_category_display }}</div>
             <h1 class="h2 mb-0">{{ listing.title }}</h1>
           </div>
           {% status_badge listing %}
@@ -42,7 +42,7 @@
       <div class="fb-panel">
         <div class="fb-role">Donated by</div>
         <div class="fw-semibold mb-1">{{ listing.donor }}</div>
-        <p class="small text-muted"><i class="bi bi-geo-alt-fill"></i> {{ listing.pickup_address }}, {{ listing.postcode }}</p>
+        <p class="small text-muted">{% icon "map-pin" %} {{ listing.pickup_address }}, {{ listing.postcode }}</p>
 
         {% if user.is_recipient and listing.status == "available" %}
           <a class="btn btn-success w-100" href="{% url 'reservations:reserve' listing.pk %}">Reserve this food</a>

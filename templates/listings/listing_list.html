@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load foodbridge %}
 
 {% block title %}Available food · FoodBridge{% endblock %}
 
@@ -35,7 +36,7 @@
     <div class="col-6 col-md-2 d-flex gap-2">
       <button class="btn btn-success flex-fill" type="submit">Search</button>
       {% if q or area or category or before %}
-        <a class="btn btn-outline-secondary" href="{% url 'listings:list' %}" title="Clear filters"><i class="bi bi-x-lg"></i></a>
+        <a class="btn btn-outline-secondary" href="{% url 'listings:list' %}" title="Clear filters">{% icon "x-mark" %}</a>
       {% endif %}
     </div>
   </form>

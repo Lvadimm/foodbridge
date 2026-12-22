@@ -3,7 +3,7 @@ from datetime import timedelta
 import pytest
 from django.utils import timezone
 
-from core.templatetags.foodbridge import category_icon, is_soon, status_badge, time_left
+from core.templatetags.foodbridge import icon, is_soon, status_badge, time_left
 from listings.models import Listing
 
 
@@ -23,12 +23,16 @@ def test_each_status_gets_its_colour(status, colour):
     assert status.label in html
 
 
-def test_each_category_gets_its_icon():
-    assert "bi-basket-fill" in category_icon("bakery")
+def test_icon_is_inlined_with_class():
+    html = icon("clock")
+
+    assert html.startswith('<svg class="icon"')
+    assert 'fill="currentColor"' in html
 
 
-def test_unknown_category_falls_back_to_bag_icon():
-    assert "bi-bag-fill" in category_icon("something-new")
+def test_unknown_icon_is_an_error():
+    with pytest.raises(ValueError):
+        icon("no-such-icon")
 
 
 @pytest.mark.parametrize(

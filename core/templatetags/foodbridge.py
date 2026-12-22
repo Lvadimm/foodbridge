@@ -1,8 +1,11 @@
 from datetime import timedelta
+from functools import lru_cache
 
 from django import template
+from django.contrib.staticfiles import finders
 from django.utils import timezone
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 
@@ -23,21 +26,19 @@ def status_badge(listing):
     )
 
 
-# Bootstrap Icons name for each food category.
-CATEGORY_ICONS = {
-    "bakery": "bi-basket-fill",
-    "fruit_veg": "bi-apple",
-    "dairy": "bi-droplet-fill",
-    "meat_fish": "bi-egg-fill",
-    "prepared": "bi-fire",
-    "packaged": "bi-box-seam-fill",
-}
+@lru_cache
+def _svg(name):
+    path = finders.find(f"vendor/heroicons/{name}.svg")
+    if path is None:
+        raise ValueError(f"No icon called {name!r}")
+    with open(path) as f:
+        return f.read().strip()
 
 
 @register.simple_tag
-def category_icon(category):
-    icon = CATEGORY_ICONS.get(category, "bi-bag-fill")
-    return format_html('<i class="bi {} cat-icon" aria-hidden="true"></i>', icon)
+def icon(name):
+    """Inline a Heroicons SVG so it takes the text colour and size."""
+    return mark_safe(_svg(name).replace("<svg ", '<svg class="icon" ', 1))
 
 
 @register.filter

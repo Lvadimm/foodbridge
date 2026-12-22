@@ -30,10 +30,10 @@
                   {% status_badge listing %}
                 </div>
                 <div class="small text-muted mb-2">{{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }}</div>
-                <div class="small"><i class="bi bi-geo-alt-fill text-muted"></i> {{ listing.pickup_address }}, {{ listing.postcode }}</div>
-                <div class="small"><i class="bi bi-alarm-fill text-muted"></i> Your pickup {{ reservation.pickup_time|date:"D j M, H:i" }}</div>
+                <div class="small">{% icon "map-pin" %} {{ listing.pickup_address }}, {{ listing.postcode }}</div>
+                <div class="small">{% icon "calendar" %} Your pickup {{ reservation.pickup_time|date:"D j M, H:i" }}</div>
                 <div class="small{% if listing.collection_deadline|is_soon %} soon{% endif %}">
-                  <i class="bi bi-clock-fill{% if not listing.collection_deadline|is_soon %} text-muted{% endif %}"></i> Must go by {{ listing.collection_deadline|date:"D H:i" }} ({{ listing.collection_deadline|time_left }})
+                  {% icon "clock" %} Must go by {{ listing.collection_deadline|date:"D H:i" }} ({{ listing.collection_deadline|time_left }})
                 </div>
               </div>
             </div>

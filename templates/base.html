@@ -1,4 +1,4 @@
-{% load static %}
+{% load static foodbridge %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,7 +7,6 @@
   <title>{% block title %}FoodBridge{% endblock %}</title>
   <link href="{% static 'vendor/ibm-plex-sans/ibm-plex-sans.css' %}" rel="stylesheet">
   <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
-  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}" rel="stylesheet">
   <link href="{% static 'css/foodbridge.css' %}" rel="stylesheet">
 </head>
 <body>
@@ -15,7 +14,7 @@
   <nav class="navbar navbar-expand-md fb-nav py-2 mb-4">
     <div class="container">
       <a class="navbar-brand" href="{% url 'home' %}">
-        <i class="bi bi-basket2-fill"></i>FoodBridge
+        FoodBridge
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Menu">

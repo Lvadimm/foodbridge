@@ -26,7 +26,6 @@
         {% for listing in booked %}
           {% with reservation=listing.active_reservation %}
             <div class="row-item">
-              {% category_icon listing.category %}
               <div class="flex-fill">
                 <a class="fw-semibold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
                 <div class="small text-muted">
@@ -52,7 +51,6 @@
         <h2 class="h5 mb-2">Still available</h2>
         {% for listing in active %}
           <div class="row-item">
-            {% category_icon listing.category %}
             <div class="flex-fill">
               <a class="fw-semibold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
               <div class="small {% if listing.collection_deadline|is_soon %}soon{% else %}text-muted{% endif %}">

@@ -68,11 +68,6 @@ h1, h2, h3 {
   color: var(--fb-ink);
 }
 
-.fb-nav .navbar-brand .bi {
-  color: var(--fb-green);
-  margin-right: 0.25rem;
-}
-
 .fb-nav .nav-link {
   color: var(--fb-muted);
   font-weight: 500;
@@ -198,14 +193,28 @@ h1, h2, h3 {
   color: var(--fb-muted);
 }
 
-.cat-icon {
-  color: var(--fb-muted);
-  font-size: 1.1rem;
-}
-
 .soon {
   color: var(--fb-warn);
   font-weight: 600;
+}
+
+/* Heroicons, inlined as SVG */
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex: none;
+}
+
+/* icons next to plain text sit in the muted grey; warnings keep their colour */
+.fb-panel .small > .icon:first-child,
+.food-foot .icon {
+  color: var(--fb-muted);
+}
+
+.soon .icon,
+.food-foot .soon .icon {
+  color: inherit;
 }
 
 /* Forms */
@@ -297,10 +306,6 @@ h1, h2, h3 {
 
 .auth-side li {
   margin-bottom: 0.6rem;
-}
-
-.auth-side .bi {
-  color: var(--fb-green);
 }
 
 /* Report */
