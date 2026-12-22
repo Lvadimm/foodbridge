@@ -11,13 +11,24 @@
   </div>
 
   <form class="row g-2 mb-3" method="get">
-    <div class="col-md-6">
+    <div class="col-md-4">
       <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search, e.g. bread">
     </div>
-    <div class="col-md-3">
-      <input class="form-control" type="text" name="area" value="{{ area }}" placeholder="Postcode area, e.g. LS6">
+    <div class="col-md-2">
+      <input class="form-control" type="text" name="area" value="{{ area }}" placeholder="Postcode, e.g. LS6">
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2">
+      <select class="form-select" name="category" aria-label="Category">
+        <option value="">Any category</option>
+        {% for value, label in categories %}
+          <option value="{{ value }}"{% if value == category %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" type="date" name="before" value="{{ before }}" aria-label="Collect by">
+    </div>
+    <div class="col-md-2">
       <button class="btn btn-outline-success w-100" type="submit">Search</button>
     </div>
   </form>

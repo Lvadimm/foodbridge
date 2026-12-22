@@ -62,3 +62,35 @@ def test_search_page_uses_query_string(client, make_listing):
     response = client.get(reverse("listings:list"), {"q": "apple"})
     assert b"Apples" in response.content
     assert b"Sourdough" not in response.content
+
+
+def test_filter_by_category(make_listing):
+    make_listing("Bread", category=Listing.Category.BAKERY)
+    make_listing("Milk", category=Listing.Category.DAIRY)
+
+    results = search_listings(available_listings(), category="dairy")
+    assert [listing.title for listing in results] == ["Milk"]
+
+
+def test_unknown_category_is_ignored(make_listing):
+    make_listing("Bread")
+
+    assert search_listings(available_listings(), category="nonsense").count() == 1
+
+
+def test_filter_by_deadline(make_listing):
+    make_listing("Today", hours=1)
+    make_listing("Next week", hours=24 * 7)
+
+    tomorrow = (timezone.localtime() + timedelta(days=1)).date()
+    results = search_listings(available_listings(), deadline_before=tomorrow)
+    assert [listing.title for listing in results] == ["Today"]
+
+
+def test_filters_combine_with_search(client, make_listing):
+    make_listing("Sourdough", category=Listing.Category.BAKERY)
+    make_listing("Sourdough starter kit", category=Listing.Category.PACKAGED)
+
+    response = client.get(reverse("listings:list"), {"q": "sourdough", "category": "bakery"})
+    assert b"Sourdough</a>" in response.content
+    assert b"starter kit" not in response.content

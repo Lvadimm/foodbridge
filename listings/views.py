@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.dateparse import parse_date
 
 from accounts.decorators import role_required
 from accounts.models import User
@@ -10,11 +11,22 @@ from .models import Listing
 
 
 def listing_list(request):
-    keyword = request.GET.get("q", "")
-    area = request.GET.get("area", "")
-    listings = search_listings(available_listings(), keyword=keyword, area=area)
+    filters = {
+        "keyword": request.GET.get("q", ""),
+        "area": request.GET.get("area", ""),
+        "category": request.GET.get("category", ""),
+        "deadline_before": parse_date(request.GET.get("before", "")),
+    }
+    listings = search_listings(available_listings(), **filters)
 
-    context = {"listings": listings, "q": keyword, "area": area}
+    context = {
+        "listings": listings,
+        "q": filters["keyword"],
+        "area": filters["area"],
+        "category": filters["category"],
+        "before": request.GET.get("before", ""),
+        "categories": Listing.Category.choices,
+    }
     return render(request, "listings/listing_list.html", context)
 
 
