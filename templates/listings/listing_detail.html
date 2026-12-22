@@ -28,6 +28,22 @@
         </div>
       {% endif %}
 
+      {% if listing.donor == user and listing.status == "reserved" %}
+        {% with reservation=listing.active_reservation %}
+          {% if reservation %}
+            <div class="alert alert-warning mt-3 mb-0">
+              Reserved by <strong>{{ reservation.recipient }}</strong>
+              {% if reservation.recipient.phone %}({{ reservation.recipient.phone }}){% endif %},
+              pickup {{ reservation.pickup_time|date:"D j M, H:i" }}.
+              <form class="d-inline" method="post" action="{% url 'reservations:collected' reservation.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-success ms-2" type="submit">Mark as collected</button>
+              </form>
+            </div>
+          {% endif %}
+        {% endwith %}
+      {% endif %}
+
       {% if user.is_recipient and listing.status == "available" %}
         <a class="btn btn-success mt-3" href="{% url 'reservations:reserve' listing.pk %}">Reserve</a>
       {% endif %}
