@@ -11,6 +11,9 @@
   <nav class="navbar navbar-expand navbar-dark bg-success mb-4">
     <div class="container">
       <a class="navbar-brand" href="{% url 'home' %}">FoodBridge</a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="{% url 'listings:list' %}">Available food</a>
+      </div>
       <div class="navbar-nav ms-auto">
         {% if user.is_authenticated %}
           <span class="navbar-text me-3">{{ user }}</span>

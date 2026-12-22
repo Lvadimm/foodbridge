@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Available food · FoodBridge{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Available food</h1>
+    {% if user.is_donor %}
+      <a class="btn btn-success" href="{% url 'listings:create' %}">New listing</a>
+    {% endif %}
+  </div>
+
+  {% for listing in listings %}
+    <div class="card mb-2">
+      <div class="card-body">
+        <h2 class="h6 mb-1">
+          <a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
+        </h2>
+        <div class="small text-muted">
+          {{ listing.get_category_display }} · {{ listing.quantity }} {{ listing.unit }}
+          · {{ listing.postcode }} · collect by {{ listing.collection_deadline|date:"D j M, H:i" }}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">Nothing available right now.</p>
+  {% endfor %}
+{% endblock %}
