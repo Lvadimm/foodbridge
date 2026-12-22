@@ -17,7 +17,7 @@
           <a class="nav-link" href="{% url 'dashboards:donor' %}">My listings</a>
         {% endif %}
         {% if user.is_recipient %}
-          <a class="nav-link" href="{% url 'reservations:mine' %}">My reservations</a>
+          <a class="nav-link" href="{% url 'dashboards:recipient' %}">My collections</a>
         {% endif %}
       </div>
       <div class="navbar-nav ms-auto">
