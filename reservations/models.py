@@ -24,6 +24,14 @@ class Reservation(models.Model):
 
     class Meta:
         ordering = ["pickup_time"]
+        constraints = [
+            # A listing can only have one live booking. Cancelled ones stay for the report.
+            models.UniqueConstraint(
+                fields=["listing"],
+                condition=models.Q(status="active"),
+                name="one_active_reservation_per_listing",
+            )
+        ]
 
     def __str__(self):
         return f"{self.listing} for {self.recipient}"
