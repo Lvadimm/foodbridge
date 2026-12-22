@@ -4,6 +4,11 @@ The demo runs on Render's free plan, deployed from `main`. GitHub Pages can't ru
 Django (it only serves static files), so Render hosts the app and the repo links
 to it.
 
+**Address:** https://foodbridge-6fdn.onrender.com
+
+The service is switched off except around demos, so the link only works when
+it has been resumed.
+
 ## What to expect
 
 - The app sleeps after 15 minutes without visitors. The first page after that
