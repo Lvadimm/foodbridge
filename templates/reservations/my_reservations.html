@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load foodbridge %}
 
 {% block title %}My reservations · FoodBridge{% endblock %}
 
@@ -8,7 +9,7 @@
   {% for reservation in reservations %}
     <div class="card mb-2">
       <div class="card-body">
-        <h2 class="h6 mb-1">{{ reservation.listing.title }}</h2>
+        <h2 class="h6 mb-1">{{ reservation.listing.title }} {% status_badge reservation.listing %}</h2>
         <div class="small text-muted">
           {{ reservation.listing.donor }} · {{ reservation.listing.pickup_address }}
           · pickup {{ reservation.pickup_time|date:"D j M, H:i" }}
