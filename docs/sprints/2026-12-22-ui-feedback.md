@@ -36,8 +36,8 @@ Ten new tests cover the new template helpers and the home page numbers.
 
 ## Still open
 
-- ~~Checking every page on a real phone.~~ Done 22 Dec: Vadim used the live
-  site on his phone and it works.
+- ~~Checking every page on a real phone.~~ Done 22 Dec: Vadim tried the live
+  site on a phone and it works.
 - Getting someone outside the team to try it.
 
 ## Second round, same evening
