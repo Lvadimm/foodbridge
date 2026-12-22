@@ -12,3 +12,4 @@
 | 22 Dec 2026 | Render confirmed for the demo site | Compared with PythonAnywhere (manual updates, free apps expire after a month), Heroku (no free plan), Vercel (awkward fit for Django) and Supabase (database and login only, can't run Django) | Vadim |
 | 22 Dec 2026 | Close Sprint 2 and run Sprint 3 the same day | Sprint 2 finished early; frees January for reports and demo practice | Vadim |
 | 22 Dec 2026 | Stay on Render, with the demo service suspended between demos | Render's free plan needs a card on file and bandwidth over the free allowance is billed. PythonAnywhere (no card) was the alternative, but updates there are manual and the app must be renewed monthly. Suspending the service keeps the cost at zero in practice | Vadim |
+| 22 Dec 2026 | Release v1.0.0 today instead of 31 December | The new design is approved and the demo site only updates from `main`; releasing now gives January for rehearsals. Fixes after this go out as v1.0.1 | Vadim |

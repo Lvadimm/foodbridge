@@ -2,6 +2,26 @@
 
 All notable changes to FoodBridge, one entry per sprint release.
 
+## v1.0.0 - 22 Dec 2026 (first full release)
+
+Brought forward from 31 December so the team can rehearse the demo on the new
+design.
+
+### Added
+- New interface: own theme, landing page with live numbers, listing cards with
+  a countdown, redesigned dashboards, report and login pages
+- Bootstrap, IBM Plex Sans and a few Heroicons served from the repo with their
+  licences, so pages don't depend on any CDN
+- Live demo link in the README (Render free plan, switched off between demos)
+- UI feedback notes from three review rounds
+
+### Changed
+- Admins land on the donation report after logging in
+
+### Known gaps
+- Not yet checked on a real phone or by anyone outside the team
+- Bugs found in January rehearsals go into v1.0.1
+
 ## v0.4.0 - 22 Dec 2026 (Sprint 3, feature complete)
 
 ### Added
