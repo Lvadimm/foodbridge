@@ -4,50 +4,56 @@
 {% block title %}Available food · FoodBridge{% endblock %}
 
 {% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 mb-0">Available food</h1>
+  <div class="page-header">
+    <h1>Available food</h1>
     {% if user.is_donor %}
       <a class="btn btn-success" href="{% url 'listings:create' %}">New listing</a>
     {% endif %}
   </div>
 
-  <form class="row g-2 mb-3" method="get">
+  <form class="filter-bar row g-2 align-items-end" method="get">
     <div class="col-md-4">
-      <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search, e.g. bread">
+      <label class="form-label" for="q">What</label>
+      <input class="form-control" type="search" id="q" name="q" value="{{ q }}" placeholder="e.g. bread, soup">
     </div>
-    <div class="col-md-2">
-      <input class="form-control" type="text" name="area" value="{{ area }}" placeholder="Postcode, e.g. LS6">
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="area">Area</label>
+      <input class="form-control" type="text" id="area" name="area" value="{{ area }}" placeholder="e.g. LS6">
     </div>
-    <div class="col-md-2">
-      <select class="form-select" name="category" aria-label="Category">
-        <option value="">Any category</option>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="category">Category</label>
+      <select class="form-select" id="category" name="category">
+        <option value="">Any</option>
         {% for value, label in categories %}
           <option value="{{ value }}"{% if value == category %} selected{% endif %}>{{ label }}</option>
         {% endfor %}
       </select>
     </div>
-    <div class="col-md-2">
-      <input class="form-control" type="date" name="before" value="{{ before }}" aria-label="Collect by">
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="before">Collect by</label>
+      <input class="form-control" type="date" id="before" name="before" value="{{ before }}">
     </div>
-    <div class="col-md-2">
-      <button class="btn btn-outline-success w-100" type="submit">Search</button>
+    <div class="col-6 col-md-2 d-flex gap-2">
+      <button class="btn btn-success flex-fill" type="submit">Search</button>
+      {% if q or area or category or before %}
+        <a class="btn btn-outline-secondary" href="{% url 'listings:list' %}" title="Clear filters">{% icon "x-mark" %}</a>
+      {% endif %}
     </div>
   </form>
 
-  {% for listing in listings %}
-    <div class="card mb-2">
-      <div class="card-body">
-        <h2 class="h6 mb-1">
-          <a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
-          {% status_badge listing %}
-        </h2>
-        <div class="small text-muted">
-          {{ listing.get_category_display }} · {{ listing.quantity }} {{ listing.unit }}
-          · {{ listing.postcode }} · collect by {{ listing.collection_deadline|date:"D j M, H:i" }}
+  <p class="text-muted small mb-3">
+    {{ listings|length }} listing{{ listings|length|pluralize }}, soonest deadline first
+  </p>
+
+  <div class="row g-3">
+    {% for listing in listings %}
+      <div class="col-sm-6 col-lg-4">{% include "partials/food_card.html" %}</div>
+    {% empty %}
+      <div class="col-12">
+        <div class="fb-panel empty-state">
+          No food matches right now. Try a wider search.
         </div>
       </div>
-    </div>
-  {% empty %}
-    <p class="text-muted">No food matches right now. Try a wider search.</p>
-  {% endfor %}
+    {% endfor %}
+  </div>
 {% endblock %}
