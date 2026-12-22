@@ -4,13 +4,18 @@ from django.shortcuts import get_object_or_404, redirect, render
 from accounts.decorators import role_required
 from accounts.models import User
 
+from .filters import available_listings, search_listings
 from .forms import ListingForm
 from .models import Listing
 
 
 def listing_list(request):
-    listings = Listing.objects.filter(status=Listing.Status.AVAILABLE).select_related("donor")
-    return render(request, "listings/listing_list.html", {"listings": listings})
+    keyword = request.GET.get("q", "")
+    area = request.GET.get("area", "")
+    listings = search_listings(available_listings(), keyword=keyword, area=area)
+
+    context = {"listings": listings, "q": keyword, "area": area}
+    return render(request, "listings/listing_list.html", context)
 
 
 def listing_detail(request, pk):
