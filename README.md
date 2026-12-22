@@ -6,6 +6,9 @@ the food gets collected before it goes to waste.
 
 This is the team project for SWE6301 Agile Programming.
 
+**Live demo:** https://foodbridge-6fdn.onrender.com (switched off except around
+demos, so it may not load at other times). See [docs/deployment.md](docs/deployment.md).
+
 ## Team
 
 | Name   | Scrum role       | Area                                |

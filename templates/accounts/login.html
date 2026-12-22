@@ -3,32 +3,35 @@
 {% block title %}Log in · FoodBridge{% endblock %}
 
 {% block content %}
-  <div class="row justify-content-center">
-    <div class="col-md-5">
-      <div class="card">
-        <div class="card-body">
-          <h1 class="h4 mb-3">Log in</h1>
+  <div class="auth-wrap row g-0">
+    {% include "partials/auth_side.html" %}
+    <div class="col-md-7 p-4 p-lg-5">
+      <h1 class="h3 mb-1">Welcome back</h1>
+      <p class="text-muted mb-4">Log in with the email you registered with.</p>
 
-          {% if form.non_field_errors %}
-            <div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>
-          {% endif %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>
+      {% endif %}
 
-          <form method="post" novalidate>
-            {% csrf_token %}
-            <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
-            <div class="mb-3">
-              <label class="form-label" for="id_email">Email</label>
-              <input class="form-control" type="email" name="email" id="id_email"
-                     value="{{ form.email.value|default:'' }}" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label" for="id_password">Password</label>
-              <input class="form-control" type="password" name="password" id="id_password" required>
-            </div>
-            <button class="btn btn-success w-100" type="submit">Log in</button>
-          </form>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
+        <div class="mb-3">
+          <label class="form-label" for="id_email">Email</label>
+          <input class="form-control" type="email" name="email" id="id_email"
+                 value="{{ form.email.value|default:'' }}" autocomplete="email" required>
         </div>
-      </div>
+        <div class="mb-4">
+          <label class="form-label" for="id_password">Password</label>
+          <input class="form-control" type="password" name="password" id="id_password"
+                 autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-success w-100" type="submit">Log in</button>
+      </form>
+
+      <p class="text-center small mt-4 mb-0">
+        New here? <a href="{% url 'accounts:register' %}">Create an account</a>
+      </p>
     </div>
   </div>
 {% endblock %}

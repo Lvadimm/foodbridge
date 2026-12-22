@@ -4,10 +4,18 @@ The demo runs on Render's free plan, deployed from `main`. GitHub Pages can't ru
 Django (it only serves static files), so Render hosts the app and the repo links
 to it.
 
+**Address:** https://foodbridge-6fdn.onrender.com
+
+The service is switched off except around demos, so the link only works when
+it has been resumed.
+
 ## What to expect
 
 - The app sleeps after 15 minutes without visitors. The first page after that
   takes up to a minute to load. Open it a few minutes before presenting.
+- The service stays suspended between demos (Dashboard → service → Settings →
+  Suspend Web Service), so it gets no traffic. Resume it the day before
+  presenting and suspend it again afterwards.
 - The database is a SQLite file that is wiped on every restart, and the start
   command reloads the demo data. Anything created during a demo disappears on the
   next restart, which keeps the demo clean.
@@ -30,6 +38,17 @@ All demo accounts use the password `foodbridge-demo`.
 2. New → Blueprint, pick the `foodbridge` repository. Render reads `render.yaml`.
 3. Click Apply. The first build takes a few minutes.
 4. Every push to `main` redeploys automatically.
+
+## Cost
+
+The free plan costs nothing, but Render only allows it with a card on file and
+has no cap on bandwidth: anything over the free allowance is billed. A demo site
+sits far below that, and keeping it suspended means bots can't run up traffic
+either. The only spend limit Render offers is for build minutes; set it as low as
+it goes.
+
+PythonAnywhere's free plan needs no card and was the fallback, but it means
+manual updates and renewing the app every month, so we stayed on Render.
 
 ## Settings used
 

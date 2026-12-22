@@ -1,24 +1,23 @@
 {% extends "base.html" %}
+{% load foodbridge %}
 
 {% block title %}Reserve {{ listing.title }} · FoodBridge{% endblock %}
 
 {% block content %}
   <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-body">
-          <h1 class="h5">Reserve "{{ listing.title }}"</h1>
-          <p class="text-muted">
-            {{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }},
-            {{ listing.pickup_address }}. Collect by {{ listing.collection_deadline|date:"D j M, H:i" }}.
-          </p>
-          <form method="post" novalidate>
-            {% csrf_token %}
-            {% include "partials/form_fields.html" %}
-            <button class="btn btn-success" type="submit">Confirm reservation</button>
-            <a class="btn btn-link" href="{% url 'listings:detail' listing.pk %}">Back</a>
-          </form>
-        </div>
+    <div class="col-lg-6">
+      <a class="small text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{% icon "arrow-left" %} Back to listing</a>
+      <div class="fb-panel mt-2 p-4">
+        <div class="eyebrow">Reserve</div>
+        <h1 class="h4 mb-3">{{ listing.title }}</h1>
+        <p class="small mb-1"> {{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }}</p>
+        <p class="small mb-1"> {{ listing.pickup_address }}</p>
+        <p class="small mb-4{% if listing.collection_deadline|is_soon %} soon{% endif %}">Collect by {{ listing.collection_deadline|date:"D j M, H:i" }}</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/form_fields.html" %}
+          <button class="btn btn-success w-100" type="submit">Confirm reservation</button>
+        </form>
       </div>
     </div>
   </div>

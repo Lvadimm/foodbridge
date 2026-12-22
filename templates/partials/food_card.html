@@ -1,0 +1,17 @@
+{% load foodbridge %}
+<article class="food-card">
+  <div class="food-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <span class="food-meta">{{ listing.get_category_display }}</span>
+      {% status_badge listing %}
+    </div>
+    <h3><a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a></h3>
+    <div class="food-meta">{{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }}</div>
+  </div>
+  <div class="food-foot">
+    <span>{% icon "map-pin" %} {{ listing.postcode }}</span>
+    <span{% if listing.collection_deadline|is_soon %} class="soon"{% endif %}>
+      {% icon "clock" %} {{ listing.collection_deadline|time_left }}
+    </span>
+  </div>
+</article>

@@ -4,56 +4,80 @@
 {% block title %}My listings · FoodBridge{% endblock %}
 
 {% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 mb-0">My listings</h1>
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">Donor dashboard</div>
+      <h1>{{ user }}</h1>
+    </div>
     <a class="btn btn-success" href="{% url 'listings:create' %}">New listing</a>
   </div>
 
   <div class="row g-3 mb-4">
-    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
-      <div class="h3 mb-0">{{ counts.available }}</div><div class="small text-muted">Available</div>
-    </div></div></div>
-    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
-      <div class="h3 mb-0">{{ counts.reserved }}</div><div class="small text-muted">Booked for collection</div>
-    </div></div></div>
-    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
-      <div class="h3 mb-0">{{ counts.collected }}</div><div class="small text-muted">Collected</div>
-    </div></div></div>
-    <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
-      <div class="h3 mb-0">{{ counts.expired }}</div><div class="small text-muted">Expired</div>
-    </div></div></div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.available label="Available" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.reserved label="Booked for collection" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.collected label="Collected" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.expired label="Expired" %}</div>
   </div>
 
-  <h2 class="h5">Booked collections</h2>
-  {% for listing in booked %}
-    {% with reservation=listing.active_reservation %}
-      <div class="card mb-2"><div class="card-body py-2">
-        <a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a> {% status_badge listing %}
-        <div class="small text-muted">
-          {{ reservation.recipient }} collecting {{ reservation.pickup_time|date:"D j M, H:i" }}
-        </div>
-      </div></div>
-    {% endwith %}
-  {% empty %}
-    <p class="text-muted">No collections booked.</p>
-  {% endfor %}
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="fb-panel h-100">
+        <h2 class="h5 mb-2">Booked collections</h2>
+        {% for listing in booked %}
+          {% with reservation=listing.active_reservation %}
+            <div class="row-item">
+              <div class="flex-fill">
+                <a class="fw-semibold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
+                <div class="small text-muted">
+                  {{ reservation.recipient }} · pickup {{ reservation.pickup_time|date:"D j M, H:i" }}
+                </div>
+              </div>
+              {% if reservation %}
+                <form method="post" action="{% url 'reservations:collected' reservation.pk %}">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-outline-success" type="submit">Collected</button>
+                </form>
+              {% endif %}
+            </div>
+          {% endwith %}
+        {% empty %}
+          <div class="empty-state">No collections booked yet.</div>
+        {% endfor %}
+      </div>
+    </div>
 
-  <h2 class="h5 mt-4">Still available</h2>
-  {% for listing in active %}
-    <div class="card mb-2"><div class="card-body py-2">
-      <a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a> {% status_badge listing %}
-      <div class="small text-muted">Collect by {{ listing.collection_deadline|date:"D j M, H:i" }}</div>
-    </div></div>
-  {% empty %}
-    <p class="text-muted">Nothing available right now.</p>
-  {% endfor %}
+    <div class="col-lg-5">
+      <div class="fb-panel h-100">
+        <h2 class="h5 mb-2">Still available</h2>
+        {% for listing in active %}
+          <div class="row-item">
+            <div class="flex-fill">
+              <a class="fw-semibold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
+              <div class="small {% if listing.collection_deadline|is_soon %}soon{% else %}text-muted{% endif %}">
+                {{ listing.collection_deadline|time_left }}
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="empty-state">
+            Nothing listed right now.
+            <div><a href="{% url 'listings:create' %}">Post some surplus</a></div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
 
   {% if history %}
-    <h2 class="h5 mt-4">Recent history</h2>
-    <ul class="list-unstyled">
+    <div class="fb-panel mt-4">
+      <h2 class="h5 mb-2">Recent history</h2>
       {% for listing in history %}
-        <li>{{ listing.title }} {% status_badge listing %}</li>
+        <div class="row-item py-2">
+          <span class="flex-fill">{{ listing.title }}</span>
+          <span class="small text-muted">{{ listing.collection_deadline|date:"j M" }}</span>
+          {% status_badge listing %}
+        </div>
       {% endfor %}
-    </ul>
+    </div>
   {% endif %}
 {% endblock %}
