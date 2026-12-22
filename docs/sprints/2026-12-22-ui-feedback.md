@@ -59,3 +59,16 @@ Changes:
 - One font, IBM Plex Sans (SIL Open Font License). Font, icons and Bootstrap are
   now served from `static/vendor/` with their licence files, so the site doesn't
   rely on any CDN.
+
+## Third round
+
+Vadim: "Icons as well needs adjustments. Clean icons not emoji."
+
+The food category icons (basket, flame, droplet, apple) read like emoji. Changes:
+
+- Category icons removed. The category is shown as text, which says more anyway.
+- Brand icon removed from the navbar; the name stands on its own.
+- Bootstrap Icons replaced by six Heroicons from the 20px solid set (MIT): map
+  pin, clock, calendar, arrows and a close mark. They're inlined as SVG through
+  a small `{% icon %}` template tag, so they pick up the text colour.
+- Checked templates, demo data and docs for emoji characters: none.
