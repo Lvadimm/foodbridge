@@ -2,6 +2,16 @@
 
 All notable changes to FoodBridge, one entry per sprint release.
 
+## v1.0.1 - 22 Dec 2026
+
+### Changed
+- Demo logins are named after the team: `vadim@demo.test` (admin),
+  `vasile@demo.test` (donor), `bogdan@demo.test` and `alin@demo.test`
+  (charities). Existing demo databases get the old logins renamed
+
+### Checked
+- The live site works on a phone (tried by Vadim on the live demo)
+
 ## v1.0.0 - 22 Dec 2026 (first full release)
 
 Brought forward from 31 December so the team can rehearse the demo on the new
