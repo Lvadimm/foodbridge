@@ -4,49 +4,85 @@
 {% block title %}{{ listing.title }} · FoodBridge{% endblock %}
 
 {% block content %}
-  <div class="card">
-    <div class="card-body">
-      <h1 class="h4">{{ listing.title }} {% status_badge listing %}</h1>
-      <p class="text-muted mb-3">{{ listing.get_category_display }} from {{ listing.donor }}</p>
-      <dl class="row mb-0">
-        <dt class="col-sm-3">Quantity</dt>
-        <dd class="col-sm-9">{{ listing.quantity }} {{ listing.unit }}</dd>
-        <dt class="col-sm-3">Collect from</dt>
-        <dd class="col-sm-9">{{ listing.pickup_address }}, {{ listing.postcode }}</dd>
-        <dt class="col-sm-3">Collect by</dt>
-        <dd class="col-sm-9">{{ listing.collection_deadline|date:"l j F, H:i" }}</dd>
-        {% if listing.description %}
-          <dt class="col-sm-3">Notes</dt>
-          <dd class="col-sm-9">{{ listing.description|linebreaksbr }}</dd>
-        {% endif %}
-      </dl>
+  <a class="small text-decoration-none" href="{% url 'listings:list' %}"><i class="bi bi-arrow-left"></i> All available food</a>
 
-      {% if listing.donor == user and listing.can_be_edited %}
-        <div class="mt-3">
-          <a class="btn btn-outline-secondary btn-sm" href="{% url 'listings:edit' listing.pk %}">Edit</a>
-          <a class="btn btn-outline-danger btn-sm" href="{% url 'listings:withdraw' listing.pk %}">Withdraw</a>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-8">
+      <div class="fb-panel">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          {% category_icon listing.category %}
+          <div>
+            <div class="eyebrow">{{ listing.get_category_display }}</div>
+            <h1 class="h2 mb-0">{{ listing.title }}</h1>
+          </div>
+          <div class="ms-auto">{% status_badge listing %}</div>
         </div>
-      {% endif %}
 
-      {% if listing.donor == user and listing.status == "reserved" %}
-        {% with reservation=listing.active_reservation %}
-          {% if reservation %}
-            <div class="alert alert-warning mt-3 mb-0">
-              Reserved by <strong>{{ reservation.recipient }}</strong>
-              {% if reservation.recipient.phone %}({{ reservation.recipient.phone }}){% endif %},
-              pickup {{ reservation.pickup_time|date:"D j M, H:i" }}.
-              <form class="d-inline" method="post" action="{% url 'reservations:collected' reservation.pk %}">
-                {% csrf_token %}
-                <button class="btn btn-sm btn-success ms-2" type="submit">Mark as collected</button>
-              </form>
+        <div class="row g-3 my-2">
+          <div class="col-sm-4">
+            <div class="stat"><span class="stat-icon"><i class="bi bi-box2"></i></span>
+              <div><div class="stat-value fs-5">{{ listing.quantity }} {{ listing.unit }}</div><div class="stat-label">Quantity</div></div>
             </div>
-          {% endif %}
-        {% endwith %}
-      {% endif %}
+          </div>
+          <div class="col-sm-4">
+            <div class="stat"><span class="stat-icon orange"><i class="bi bi-clock"></i></span>
+              <div><div class="stat-value fs-5">{{ listing.collection_deadline|date:"D H:i" }}</div><div class="stat-label">Collect by · {{ listing.collection_deadline|time_left }}</div></div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="stat"><span class="stat-icon grey"><i class="bi bi-geo-alt"></i></span>
+              <div><div class="stat-value fs-5">{{ listing.postcode }}</div><div class="stat-label">Area</div></div>
+            </div>
+          </div>
+        </div>
 
-      {% if user.is_recipient and listing.status == "available" %}
-        <a class="btn btn-success mt-3" href="{% url 'reservations:reserve' listing.pk %}">Reserve</a>
-      {% endif %}
+        <h2 class="h5 mt-4">Notes from the donor</h2>
+        {% if listing.description %}
+          <p class="mb-0">{{ listing.description|linebreaksbr }}</p>
+        {% else %}
+          <p class="text-muted mb-0">No notes added.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="fb-panel">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="fb-avatar">{{ listing.donor|make_list|first|upper }}</span>
+          <div class="lh-sm"><div class="fw-semibold">{{ listing.donor }}</div><div class="fb-role">Donor</div></div>
+        </div>
+        <p class="small mb-1"><i class="bi bi-pin-map"></i> {{ listing.pickup_address }}, {{ listing.postcode }}</p>
+        <p class="small text-muted">Collect by {{ listing.collection_deadline|date:"l j F, H:i" }}</p>
+
+        {% if user.is_recipient and listing.status == "available" %}
+          <a class="btn btn-success w-100" href="{% url 'reservations:reserve' listing.pk %}">Reserve this food</a>
+        {% elif not user.is_authenticated and listing.status == "available" %}
+          <a class="btn btn-success w-100" href="{% url 'accounts:login' %}?next={{ request.path }}">Log in to reserve</a>
+        {% endif %}
+
+        {% if listing.donor == user and listing.can_be_edited %}
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary flex-fill" href="{% url 'listings:edit' listing.pk %}">Edit</a>
+            <a class="btn btn-outline-danger flex-fill" href="{% url 'listings:withdraw' listing.pk %}">Withdraw</a>
+          </div>
+        {% endif %}
+
+        {% if listing.donor == user and listing.status == "reserved" %}
+          {% with reservation=listing.active_reservation %}
+            {% if reservation %}
+              <div class="alert alert-warning small mb-0">
+                Reserved by <strong>{{ reservation.recipient }}</strong>
+                {% if reservation.recipient.phone %}({{ reservation.recipient.phone }}){% endif %},
+                pickup {{ reservation.pickup_time|date:"D j M, H:i" }}.
+                <form class="mt-2" method="post" action="{% url 'reservations:collected' reservation.pk %}">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-success" type="submit">Mark as collected</button>
+                </form>
+              </div>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+      </div>
     </div>
   </div>
 {% endblock %}
