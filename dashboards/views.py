@@ -1,11 +1,15 @@
 from django.db.models import Count
+from django.http import HttpResponse
 from django.shortcuts import render
+from django.utils.dateparse import parse_date
 
 from accounts.decorators import role_required
 from accounts.models import User
 from listings.models import Listing
 from reservations.models import Reservation
 from reservations.services import expire_overdue_listings
+
+from .reports import donation_rows, totals, write_csv
 
 
 @role_required(User.Role.DONOR)
@@ -40,3 +44,26 @@ def recipient_dashboard(request):
         "past": reservations.exclude(status=Reservation.Status.ACTIVE).order_by("-created_at")[:10],
     }
     return render(request, "dashboards/recipient.html", context)
+
+
+@role_required(User.Role.ADMIN)
+def donation_report(request):
+    filters = {
+        "date_from": parse_date(request.GET.get("from", "")),
+        "date_to": parse_date(request.GET.get("to", "")),
+        "category": request.GET.get("category", ""),
+    }
+    rows = donation_rows(**filters)
+
+    if request.GET.get("format") == "csv":
+        response = HttpResponse(content_type="text/csv")
+        response["Content-Disposition"] = 'attachment; filename="foodbridge-donations.csv"'
+        return write_csv(rows, response)
+
+    context = {
+        "rows": rows,
+        "totals": totals(rows),
+        "categories": Listing.Category.choices,
+        "params": request.GET,
+    }
+    return render(request, "dashboards/report.html", context)
