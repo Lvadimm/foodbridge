@@ -1,11 +1,93 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="p-5 bg-white rounded border">
-    <h1 class="h3">Surplus food, collected not wasted</h1>
-    <p class="mb-0">
-      FoodBridge lets food businesses list surplus stock and lets local charities
-      reserve it for collection.
-    </p>
-  </div>
+  <section class="hero row align-items-center g-5">
+    <div class="col-lg-6">
+      <div class="eyebrow mb-2">Leeds food surplus network</div>
+      <h1 class="mb-3">Good food should feed people, <em>not bins.</em></h1>
+      <p class="lead mb-4">
+        Shops, bakeries and cafés post what they can't sell. Local food banks and
+        community kitchens reserve it and pick it up before the deadline.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-success btn-lg" href="{% url 'accounts:register_donor' %}"><i class="bi bi-shop"></i> I have surplus food</a>
+        <a class="btn btn-outline-success btn-lg" href="{% url 'accounts:register_recipient' %}"><i class="bi bi-people"></i> We collect food</a>
+      </div>
+      <p class="small text-muted mt-3 mb-0">
+        Just looking? <a href="{% url 'listings:list' %}">Browse what's available now</a>.
+      </p>
+    </div>
+
+    <div class="col-lg-5 offset-lg-1">
+      <div class="hero-stack">
+        {% for listing in latest|slice:":2" %}
+          {% include "partials/food_card.html" %}
+        {% empty %}
+          <div class="fb-panel empty-state"><i class="bi bi-basket"></i>New listings show up here.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="band my-4">
+    <div class="row g-4 text-center text-md-start">
+      <div class="col-6 col-md-3">
+        <div class="stat-value">{{ stats.available }}</div>
+        <div class="stat-label">listings ready to collect</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-value">{{ stats.collected }}</div>
+        <div class="stat-label">collections completed</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-value">{{ stats.donors }}</div>
+        <div class="stat-label">food businesses giving</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-value">{{ stats.charities }}</div>
+        <div class="stat-label">charities collecting</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <h2 class="h3 mb-4">How it works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="fb-panel h-100">
+          <span class="step-num">1</span>
+          <h3 class="h6 fw-bold">Donor posts surplus</h3>
+          <p class="text-muted mb-0">What it is, how much, where to collect it and the latest time it can go.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fb-panel h-100">
+          <span class="step-num">2</span>
+          <h3 class="h6 fw-bold">A charity reserves it</h3>
+          <p class="text-muted mb-0">First to reserve gets it, so two groups never turn up for the same crate.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fb-panel h-100">
+          <span class="step-num">3</span>
+          <h3 class="h6 fw-bold">Collected and logged</h3>
+          <p class="text-muted mb-0">The donor marks it collected. Anything missed expires on its own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if latest %}
+    <section>
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <h2 class="h3 mb-0">Collect soon</h2>
+        <a href="{% url 'listings:list' %}">See all <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        {% for listing in latest %}
+          <div class="col-md-4">{% include "partials/food_card.html" %}</div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 {% endblock %}
