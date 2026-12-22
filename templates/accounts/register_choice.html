@@ -4,13 +4,11 @@
 
 {% block content %}
   <div class="text-center mb-4">
-    <div class="eyebrow">Join FoodBridge</div>
     <h1>Which side are you on?</h1>
   </div>
   <div class="row g-4 justify-content-center">
     <div class="col-md-5">
       <div class="fb-panel h-100 text-center p-4">
-        <span class="stat-icon mx-auto mb-3"><i class="bi bi-shop"></i></span>
         <h2 class="h4">I have surplus food</h2>
         <p class="text-muted">Shops, bakeries, restaurants and caterers who'd rather give food away than bin it.</p>
         <a class="btn btn-success" href="{% url 'accounts:register_donor' %}">Register as a donor</a>
@@ -18,10 +16,9 @@
     </div>
     <div class="col-md-5">
       <div class="fb-panel h-100 text-center p-4">
-        <span class="stat-icon orange mx-auto mb-3"><i class="bi bi-people"></i></span>
         <h2 class="h4">We collect food</h2>
         <p class="text-muted">Food banks, shelters, community kitchens and other charities.</p>
-        <a class="btn btn-accent" href="{% url 'accounts:register_recipient' %}">Register as a recipient</a>
+        <a class="btn btn-outline-success" href="{% url 'accounts:register_recipient' %}">Register as a recipient</a>
       </div>
     </div>
   </div>

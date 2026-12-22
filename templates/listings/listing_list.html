@@ -4,12 +4,9 @@
 
 {% block content %}
   <div class="page-header">
-    <div>
-      <div class="eyebrow">Ready to collect</div>
-      <h1>Available food</h1>
-    </div>
+    <h1>Available food</h1>
     {% if user.is_donor %}
-      <a class="btn btn-success" href="{% url 'listings:create' %}"><i class="bi bi-plus-lg"></i> New listing</a>
+      <a class="btn btn-success" href="{% url 'listings:create' %}">New listing</a>
     {% endif %}
   </div>
 
@@ -36,7 +33,7 @@
       <input class="form-control" type="date" id="before" name="before" value="{{ before }}">
     </div>
     <div class="col-6 col-md-2 d-flex gap-2">
-      <button class="btn btn-success flex-fill" type="submit"><i class="bi bi-search"></i> Search</button>
+      <button class="btn btn-success flex-fill" type="submit">Search</button>
       {% if q or area or category or before %}
         <a class="btn btn-outline-secondary" href="{% url 'listings:list' %}" title="Clear filters"><i class="bi bi-x-lg"></i></a>
       {% endif %}
@@ -53,7 +50,6 @@
     {% empty %}
       <div class="col-12">
         <div class="fb-panel empty-state">
-          <i class="bi bi-basket"></i>
           No food matches right now. Try a wider search.
         </div>
       </div>

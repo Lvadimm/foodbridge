@@ -7,14 +7,14 @@
   <div class="page-header">
     <div>
       <div class="eyebrow">Charity dashboard</div>
-      <h1>Hello, {{ user }}</h1>
+      <h1>{{ user }}</h1>
     </div>
-    <a class="btn btn-success" href="{% url 'listings:list' %}"><i class="bi bi-search"></i> Find food</a>
+    <a class="btn btn-success" href="{% url 'listings:list' %}">Find food</a>
   </div>
 
   <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-lg-4">{% include "partials/stat.html" with icon="bi-calendar-check" tone="orange" value=upcoming|length label="Pickups booked" %}</div>
-    <div class="col-sm-6 col-lg-4">{% include "partials/stat.html" with icon="bi-check2-circle" value=collected_count label="Collections completed" %}</div>
+    <div class="col-sm-6 col-lg-4">{% include "partials/stat.html" with value=upcoming|length label="Pickups booked" %}</div>
+    <div class="col-sm-6 col-lg-4">{% include "partials/stat.html" with value=collected_count label="Collections completed" %}</div>
   </div>
 
   <h2 class="h5 mb-3">Upcoming pickups</h2>
@@ -23,18 +23,17 @@
       {% with listing=reservation.listing %}
         <div class="col-md-6">
           <div class="fb-panel h-100">
-            <div class="d-flex gap-3 align-items-start">
-              {% category_icon listing.category %}
-              <div class="flex-fill">
+            <div>
+              <div>
                 <div class="d-flex justify-content-between">
                   <a class="fw-bold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
                   {% status_badge listing %}
                 </div>
                 <div class="small text-muted mb-2">{{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }}</div>
-                <div class="small"><i class="bi bi-pin-map"></i> {{ listing.pickup_address }}, {{ listing.postcode }}</div>
-                <div class="small"><i class="bi bi-alarm"></i> Your pickup {{ reservation.pickup_time|date:"D j M, H:i" }}</div>
-                <div class="small time-left{% if listing.collection_deadline|is_soon %} soon{% endif %}">
-                  <i class="bi bi-clock"></i> Must go by {{ listing.collection_deadline|date:"D H:i" }} ({{ listing.collection_deadline|time_left }})
+                <div class="small"><i class="bi bi-geo-alt-fill text-muted"></i> {{ listing.pickup_address }}, {{ listing.postcode }}</div>
+                <div class="small"><i class="bi bi-alarm-fill text-muted"></i> Your pickup {{ reservation.pickup_time|date:"D j M, H:i" }}</div>
+                <div class="small{% if listing.collection_deadline|is_soon %} soon{% endif %}">
+                  <i class="bi bi-clock-fill{% if not listing.collection_deadline|is_soon %} text-muted{% endif %}"></i> Must go by {{ listing.collection_deadline|date:"D H:i" }} ({{ listing.collection_deadline|time_left }})
                 </div>
               </div>
             </div>
@@ -47,7 +46,7 @@
     {% empty %}
       <div class="col-12">
         <div class="fb-panel empty-state">
-          <i class="bi bi-calendar"></i>Nothing booked.
+          Nothing booked.
           <div><a href="{% url 'listings:list' %}">See what's available</a></div>
         </div>
       </div>

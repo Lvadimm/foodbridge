@@ -23,15 +23,12 @@ def test_each_status_gets_its_colour(status, colour):
     assert status.label in html
 
 
-def test_category_icon_uses_category_colour():
-    html = category_icon("bakery")
-
-    assert "cat-bakery" in html
-    assert "bi-basket" in html
+def test_each_category_gets_its_icon():
+    assert "bi-basket-fill" in category_icon("bakery")
 
 
 def test_unknown_category_falls_back_to_bag_icon():
-    assert "bi-bag" in category_icon("something-new")
+    assert "bi-bag-fill" in category_icon("something-new")
 
 
 @pytest.mark.parametrize(

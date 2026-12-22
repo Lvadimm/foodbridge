@@ -1,18 +1,17 @@
 {% load foodbridge %}
 <article class="food-card">
-  <div class="food-top">
-    {% category_icon listing.category %}
-    {% status_badge listing %}
-  </div>
   <div class="food-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <span class="food-meta">{% category_icon listing.category %} {{ listing.get_category_display }}</span>
+      {% status_badge listing %}
+    </div>
     <h3><a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a></h3>
-    <div class="food-meta">{{ listing.quantity }} {{ listing.unit }} · {{ listing.get_category_display }}</div>
-    <div class="food-meta"><i class="bi bi-shop"></i> {{ listing.donor }}</div>
+    <div class="food-meta">{{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }}</div>
   </div>
   <div class="food-foot">
-    <span class="text-muted"><i class="bi bi-geo-alt"></i> {{ listing.postcode }}</span>
-    <span class="time-left{% if listing.collection_deadline|is_soon %} soon{% endif %}">
-      <i class="bi bi-clock"></i> {{ listing.collection_deadline|time_left }}
+    <span><i class="bi bi-geo-alt-fill"></i> {{ listing.postcode }}</span>
+    <span{% if listing.collection_deadline|is_soon %} class="soon"{% endif %}>
+      <i class="bi bi-clock-fill"></i> {{ listing.collection_deadline|time_left }}
     </span>
   </div>
 </article>

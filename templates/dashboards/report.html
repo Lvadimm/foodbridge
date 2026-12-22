@@ -9,7 +9,7 @@
       <div class="eyebrow">Admin</div>
       <h1>Donation report</h1>
     </div>
-    <a class="btn btn-outline-secondary" href="?{{ params.urlencode }}&format=csv"><i class="bi bi-download"></i> Download CSV</a>
+    <a class="btn btn-outline-secondary" href="?{{ params.urlencode }}&format=csv">Download CSV</a>
   </div>
 
   <form class="filter-bar row g-2 align-items-end" method="get">
@@ -36,14 +36,14 @@
   </form>
 
   <div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-list-ul" tone="grey" value=totals.listings label="Listings in range" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=totals.listings label="Listings in range" %}</div>
     {% for row in totals.by_status %}
       {% if row.label == "Collected" %}
-        <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-check2-circle" value=row.count label="Collected" %}</div>
+        <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=row.count label="Collected" %}</div>
       {% elif row.label == "Reserved" %}
-        <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-calendar-check" tone="orange" value=row.count label="Reserved" %}</div>
+        <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=row.count label="Reserved" %}</div>
       {% elif row.label == "Expired" %}
-        <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-hourglass-bottom" tone="red" value=row.count label="Expired, not collected" %}</div>
+        <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=row.count label="Expired, not collected" %}</div>
       {% endif %}
     {% endfor %}
   </div>
@@ -104,7 +104,7 @@
             <tr>
               <td class="text-muted">{{ listing.created_at|date:"d M Y" }}</td>
               <td>{{ listing.donor }}</td>
-              <td class="fw-semibold">{{ listing.title }}</td>
+              <td>{{ listing.title }}</td>
               <td>{{ listing.get_category_display }}</td>
               <td class="text-end">{{ listing.quantity }} {{ listing.unit }}</td>
               <td>{% status_badge listing %}</td>

@@ -25,19 +25,19 @@ def status_badge(listing):
 
 # Bootstrap Icons name for each food category.
 CATEGORY_ICONS = {
-    "bakery": "bi-basket",
+    "bakery": "bi-basket-fill",
     "fruit_veg": "bi-apple",
-    "dairy": "bi-cup-straw",
-    "meat_fish": "bi-egg-fried",
+    "dairy": "bi-droplet-fill",
+    "meat_fish": "bi-egg-fill",
     "prepared": "bi-fire",
-    "packaged": "bi-box-seam",
+    "packaged": "bi-box-seam-fill",
 }
 
 
 @register.simple_tag
 def category_icon(category):
-    icon = CATEGORY_ICONS.get(category, "bi-bag")
-    return format_html('<span class="cat-icon cat-{}"><i class="bi {}"></i></span>', category, icon)
+    icon = CATEGORY_ICONS.get(category, "bi-bag-fill")
+    return format_html('<i class="bi {} cat-icon" aria-hidden="true"></i>', icon)
 
 
 @register.filter

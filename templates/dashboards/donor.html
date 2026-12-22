@@ -7,16 +7,16 @@
   <div class="page-header">
     <div>
       <div class="eyebrow">Donor dashboard</div>
-      <h1>Hello, {{ user }}</h1>
+      <h1>{{ user }}</h1>
     </div>
-    <a class="btn btn-success" href="{% url 'listings:create' %}"><i class="bi bi-plus-lg"></i> New listing</a>
+    <a class="btn btn-success" href="{% url 'listings:create' %}">New listing</a>
   </div>
 
   <div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-basket" value=counts.available label="Available" %}</div>
-    <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-calendar-check" tone="orange" value=counts.reserved label="Booked for collection" %}</div>
-    <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-check2-circle" tone="grey" value=counts.collected label="Collected" %}</div>
-    <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-hourglass-bottom" tone="red" value=counts.expired label="Expired" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.available label="Available" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.reserved label="Booked for collection" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.collected label="Collected" %}</div>
+    <div class="col-6 col-lg-3">{% include "partials/stat.html" with value=counts.expired label="Expired" %}</div>
   </div>
 
   <div class="row g-4">
@@ -30,7 +30,7 @@
               <div class="flex-fill">
                 <a class="fw-semibold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
                 <div class="small text-muted">
-                  <i class="bi bi-people"></i> {{ reservation.recipient }} · pickup {{ reservation.pickup_time|date:"D j M, H:i" }}
+                  {{ reservation.recipient }} · pickup {{ reservation.pickup_time|date:"D j M, H:i" }}
                 </div>
               </div>
               {% if reservation %}
@@ -42,7 +42,7 @@
             </div>
           {% endwith %}
         {% empty %}
-          <div class="empty-state"><i class="bi bi-calendar"></i>No collections booked yet.</div>
+          <div class="empty-state">No collections booked yet.</div>
         {% endfor %}
       </div>
     </div>
@@ -55,14 +55,14 @@
             {% category_icon listing.category %}
             <div class="flex-fill">
               <a class="fw-semibold text-decoration-none" href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a>
-              <div class="small time-left{% if listing.collection_deadline|is_soon %} soon{% endif %}">
-                <i class="bi bi-clock"></i> {{ listing.collection_deadline|time_left }}
+              <div class="small {% if listing.collection_deadline|is_soon %}soon{% else %}text-muted{% endif %}">
+                {{ listing.collection_deadline|time_left }}
               </div>
             </div>
           </div>
         {% empty %}
           <div class="empty-state">
-            <i class="bi bi-basket"></i>Nothing listed right now.
+            Nothing listed right now.
             <div><a href="{% url 'listings:create' %}">Post some surplus</a></div>
           </div>
         {% endfor %}

@@ -15,7 +15,7 @@
   <nav class="navbar navbar-expand-md fb-nav py-2 mb-4">
     <div class="container">
       <a class="navbar-brand" href="{% url 'home' %}">
-        <span class="fb-logo"><i class="bi bi-basket2-fill"></i></span> FoodBridge
+        <i class="bi bi-basket2-fill"></i>FoodBridge
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
@@ -39,12 +39,9 @@
 
         <div class="navbar-nav ms-auto align-items-md-center gap-2">
           {% if user.is_authenticated %}
-            <div class="fb-user">
-              <span class="fb-avatar">{{ user|make_list|first|upper }}</span>
-              <div class="lh-sm">
-                <div class="fw-semibold">{{ user }}</div>
-                <div class="fb-role">{{ user.get_role_display }}</div>
-              </div>
+            <div class="lh-sm text-md-end me-md-2">
+              <div class="fw-medium">{{ user }}</div>
+              <div class="fb-role">{{ user.get_role_display }}</div>
             </div>
             <form method="post" action="{% url 'accounts:logout' %}">
               {% csrf_token %}
@@ -73,7 +70,7 @@
 
   <footer class="fb-footer">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span><i class="bi bi-basket2-fill text-success"></i> FoodBridge · surplus food, collected not wasted</span>
+      <span>FoodBridge · surplus food, collected not wasted</span>
       <span>SWE6301 team project</span>
     </div>
   </footer>
