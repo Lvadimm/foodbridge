@@ -11,16 +11,25 @@ from reservations.services import mark_collected, reserve_listing
 DEMO_PASSWORD = "foodbridge-demo"
 
 DONORS = [
-    ("kirkstall@demo.test", "Kirkstall Bakery", "LS5 3BT", "5 Commercial Road, Kirkstall"),
+    ("vasile@demo.test", "Kirkstall Bakery", "LS5 3BT", "5 Commercial Road, Kirkstall"),
     ("freshmart@demo.test", "FreshMart Headingley", "LS6 2AA", "41 Otley Road, Headingley"),
     ("bridgecafe@demo.test", "Bridge Street Cafe", "LS2 7EY", "3 Bridge Street, Leeds"),
 ]
 
 RECIPIENTS = [
-    ("stannes@demo.test", "St Anne's Food Bank", "LS1 4BR"),
-    ("hopekitchen@demo.test", "Hope Community Kitchen", "LS9 8AB"),
+    ("bogdan@demo.test", "St Anne's Food Bank", "LS1 4BR"),
+    ("alin@demo.test", "Hope Community Kitchen", "LS9 8AB"),
     ("youthshelter@demo.test", "Leeds Youth Shelter", "LS7 3JB"),
 ]
+
+# The accounts we log in with during the demo are named after the team. Older
+# databases still have the first logins, so rename those rather than add more.
+OLD_LOGINS = {
+    "kirkstall@demo.test": "vasile@demo.test",
+    "stannes@demo.test": "bogdan@demo.test",
+    "hopekitchen@demo.test": "alin@demo.test",
+    "admin@demo.test": "vadim@demo.test",
+}
 
 # (donor index, title, category, quantity, unit, hours until deadline)
 LISTINGS = [
@@ -43,6 +52,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        self._rename_old_logins()
         if User.objects.filter(email__endswith="@demo.test").exists():
             self.stdout.write("Demo data already loaded.")
             return
@@ -74,8 +84,8 @@ class Command(BaseCommand):
             )
 
         User.objects.create_superuser(
-            "admin@demo.test",
-            "admin@demo.test",
+            "vadim@demo.test",
+            "vadim@demo.test",
             DEMO_PASSWORD,
             organisation_name="FoodBridge Admin",
         )
@@ -90,6 +100,12 @@ class Command(BaseCommand):
             f"Loaded {len(donors)} donors, {len(charities)} charities "
             f"and {len(listings)} listings. Demo password: {DEMO_PASSWORD}"
         )
+
+    def _rename_old_logins(self):
+        for old, new in OLD_LOGINS.items():
+            renamed = User.objects.filter(email=old).update(email=new, username=new)
+            if renamed:
+                self.stdout.write(f"Renamed {old} to {new}")
 
     def _user(self, email, name, postcode, role):
         return User.objects.create_user(
