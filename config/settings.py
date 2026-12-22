@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "accounts",
     "listings",
     "reservations",
+    "dashboards",
 ]
 
 MIDDLEWARE = [
