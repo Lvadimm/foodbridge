@@ -73,6 +73,13 @@ class Command(BaseCommand):
                 )
             )
 
+        User.objects.create_superuser(
+            "admin@demo.test",
+            "admin@demo.test",
+            DEMO_PASSWORD,
+            organisation_name="FoodBridge Admin",
+        )
+
         # A few bookings so the dashboards and report have something to show.
         reserve_listing(listings[0], charities[0], now + timedelta(hours=2))
         reserve_listing(listings[8], charities[1], now + timedelta(hours=1))

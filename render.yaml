@@ -1,0 +1,21 @@
+# Render blueprint for the public demo. Free plan: the app sleeps after 15 minutes
+# idle and the SQLite file is wiped on each restart, so demo data is reloaded on
+# every start. Fine for a presentation, not for real use.
+services:
+  - type: web
+    name: foodbridge
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input
+    startCommand: >-
+      python manage.py migrate --no-input &&
+      python manage.py load_demo_data &&
+      gunicorn config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

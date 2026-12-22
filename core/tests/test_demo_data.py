@@ -12,6 +12,7 @@ def test_loads_demo_accounts_and_listings():
 
     assert User.objects.filter(role=User.Role.DONOR).count() == 3
     assert User.objects.filter(role=User.Role.RECIPIENT).count() == 3
+    assert User.objects.get(email="admin@demo.test").is_superuser
     assert Listing.objects.count() == 11
     assert Listing.objects.filter(status=Listing.Status.RESERVED).count() == 2
     assert Listing.objects.filter(status=Listing.Status.COLLECTED).count() == 1
