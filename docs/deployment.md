@@ -24,13 +24,16 @@ it has been resumed.
 
 All demo accounts use the password `foodbridge-demo`.
 
-| Account                  | Role      |
-|--------------------------|-----------|
-| `kirkstall@demo.test`    | Donor     |
-| `freshmart@demo.test`    | Donor     |
-| `stannes@demo.test`      | Charity   |
-| `hopekitchen@demo.test`  | Charity   |
-| `admin@demo.test`        | Admin     |
+| Account             | Role    | Organisation            |
+|---------------------|---------|-------------------------|
+| `vadim@demo.test`   | Admin   | FoodBridge Admin        |
+| `vasile@demo.test`  | Donor   | Kirkstall Bakery        |
+| `bogdan@demo.test`  | Charity | St Anne's Food Bank     |
+| `alin@demo.test`    | Charity | Hope Community Kitchen  |
+
+Bogdan and Alin are both charities, so the demo can show that two charities
+can't reserve the same food. The other demo businesses and charities
+(`freshmart@`, `bridgecafe@`, `youthshelter@`) exist so the lists aren't empty.
 
 ## Setting it up (once)
 

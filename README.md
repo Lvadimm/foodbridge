@@ -45,7 +45,8 @@ python manage.py load_demo_data
 
 This adds three donors, three charities and eleven listings, some already
 reserved or collected. Every demo account uses the password `foodbridge-demo`,
-for example `kirkstall@demo.test` (donor) or `stannes@demo.test` (charity).
+with logins named after the team: `vasile@demo.test` (donor, Kirkstall Bakery),
+`bogdan@demo.test` and `alin@demo.test` (charities) and `vadim@demo.test` (admin).
 
 Listings expire when their deadline passes. Dashboards catch up on load, or run
 `python manage.py expire_listings` (for example from a daily cron job).
