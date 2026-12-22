@@ -34,6 +34,19 @@ python manage.py runserver
 
 Then open http://127.0.0.1:8000. The admin site is at `/admin/`.
 
+### Demo data
+
+```bash
+python manage.py load_demo_data
+```
+
+This adds three donors, three charities and eleven listings, some already
+reserved or collected. Every demo account uses the password `foodbridge-demo`,
+for example `kirkstall@demo.test` (donor) or `stannes@demo.test` (charity).
+
+Listings expire when their deadline passes. Dashboards catch up on load, or run
+`python manage.py expire_listings` (for example from a daily cron job).
+
 ## Tests and lint
 
 ```bash

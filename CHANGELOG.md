@@ -2,6 +2,25 @@
 
 All notable changes to FoodBridge, one entry per sprint release.
 
+## v0.4.0 - 22 Dec 2026 (Sprint 3, feature complete)
+
+### Added
+- Listings past their collection deadline expire, on dashboard load or with `python manage.py expire_listings`
+- Donors mark a reservation as collected and see who reserved their food
+- Donor dashboard with totals, booked collections and history
+- Recipient dashboard with upcoming collections sorted by deadline
+- Admin can suspend and reactivate accounts; suspended users are told why they can't log in
+- Donation report with date and category filters, totals and CSV export
+- `python manage.py load_demo_data` with Leeds donors, charities and a demo admin
+- Render blueprint for a free live demo site, friendly 404 page
+- Sprint 3 planning, review and retro notes
+
+### Fixed
+- Expiring a listing during a failed reservation was rolled back with it
+
+### Known gaps
+- No exploratory testing or phone testing yet (planned for January)
+
 ## v0.3.0 - 22 Dec 2026 (Sprint 2)
 
 ### Added

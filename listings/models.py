@@ -44,3 +44,7 @@ class Listing(models.Model):
     @property
     def can_be_edited(self):
         return self.status == self.Status.AVAILABLE
+
+    @property
+    def active_reservation(self):
+        return self.reservations.filter(status="active").select_related("recipient").first()

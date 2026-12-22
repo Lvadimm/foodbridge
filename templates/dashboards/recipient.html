@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load foodbridge %}
+
+{% block title %}My collections · FoodBridge{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">My collections</h1>
+    <a class="btn btn-success" href="{% url 'listings:list' %}">Find food</a>
+  </div>
+
+  <p class="text-muted">You've collected food {{ collected_count }} time{{ collected_count|pluralize }} through FoodBridge.</p>
+
+  <h2 class="h5">Upcoming</h2>
+  {% for reservation in upcoming %}
+    {% with listing=reservation.listing %}
+      <div class="card mb-2"><div class="card-body py-2">
+        <strong>{{ listing.title }}</strong> {% status_badge listing %}
+        <div class="small text-muted">
+          {{ listing.quantity }} {{ listing.unit }} from {{ listing.donor }}, {{ listing.pickup_address }}, {{ listing.postcode }}
+        </div>
+        <div class="small">
+          Your pickup {{ reservation.pickup_time|date:"D j M, H:i" }}
+          · must be collected by <strong>{{ listing.collection_deadline|date:"D j M, H:i" }}</strong>
+        </div>
+        <a class="btn btn-outline-danger btn-sm mt-2" href="{% url 'reservations:cancel' reservation.pk %}">Cancel</a>
+      </div></div>
+    {% endwith %}
+  {% empty %}
+    <p class="text-muted">Nothing booked. <a href="{% url 'listings:list' %}">See what's available</a>.</p>
+  {% endfor %}
+
+  {% if past %}
+    <h2 class="h5 mt-4">History</h2>
+    <ul class="list-unstyled">
+      {% for reservation in past %}
+        <li>{{ reservation.listing.title }} · {{ reservation.get_status_display }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}
