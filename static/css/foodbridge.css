@@ -386,7 +386,6 @@ h1, h2, .display-font {
 
 .hero-stack .food-card:nth-child(2) {
   margin-left: 2.5rem;
-  margin-right: -1rem;
 }
 
 .band {
@@ -425,6 +424,11 @@ h1, h2, .display-font {
   background: var(--fb-green);
   color: #fff;
   padding: 2.5rem;
+}
+
+.auth-side .fb-logo {
+  background: #fff;
+  color: var(--fb-green);
 }
 
 .auth-side h2 {
