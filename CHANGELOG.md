@@ -2,6 +2,18 @@
 
 All notable changes to FoodBridge, one entry per sprint release.
 
+## Unreleased
+
+### Added
+- Acceptance tests as Given, When, Then scenarios in `features/`, written after
+  the features
+- Burnup chart from the git history and a risk board, in `docs/evidence/`
+
+### Known gaps
+- Donation report counts overdue listings as Available until a dashboard is opened
+- Reserve form accepts a pickup time in the past
+- Expired reservations stay in the charity's upcoming pickups
+
 ## v1.0.1 - 22 Dec 2026
 
 ### Changed

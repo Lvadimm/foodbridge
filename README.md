@@ -56,6 +56,7 @@ Listings expire when their deadline passes. Dashboards catch up on load, or run
 ```bash
 pytest            # unit and acceptance tests
 pytest --cov      # same, with a coverage report
+pytest features   # only the Given/When/Then scenarios
 ruff check .      # lint
 ```
 
@@ -65,4 +66,5 @@ CI runs the same commands on every push and pull request.
 
 Branches, commit messages and the Definition of Done are in
 [CONTRIBUTING.md](CONTRIBUTING.md). The architecture is described in
-[docs/architecture.md](docs/architecture.md).
+[docs/architecture.md](docs/architecture.md). The burnup chart and risk board are
+in [docs/evidence](docs/evidence/README.md).
