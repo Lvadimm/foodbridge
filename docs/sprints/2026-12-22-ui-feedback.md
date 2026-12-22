@@ -39,3 +39,23 @@ Ten new tests cover the new template helpers and the home page numbers.
 - Checking every page on a real phone (the menu collapses, but nobody has
   used it on one yet).
 - Getting someone outside the team to try it.
+
+## Second round, same evening
+
+Vadim on the first redesign:
+
+> "Overall yes, just a bit of AI unslop would be nice. For example coloured text
+> in the boxes, or coloured boxes and icons. Icons should be clean without
+> outline. And fonts something that are free to use."
+
+Changes:
+
+- White panels and normal text colour everywhere. No tinted boxes, no coloured
+  headings or labels.
+- Green is kept for buttons, links and the active menu item. Orange only marks a
+  deadline under six hours, and status badges keep their colours because they
+  carry meaning.
+- Solid (filled) Bootstrap Icons with no tile or circle behind them.
+- One font, IBM Plex Sans (SIL Open Font License). Font, icons and Bootstrap are
+  now served from `static/vendor/` with their licence files, so the site doesn't
+  rely on any CDN.
