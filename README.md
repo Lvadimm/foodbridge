@@ -37,6 +37,16 @@ python manage.py runserver
 
 Then open http://127.0.0.1:8000. The admin site is at `/admin/`.
 
+### Database
+
+The app uses a local SQLite file (`db.sqlite3`) unless `DATABASE_URL` is set.
+To use Postgres instead, point it at your database before running migrate:
+
+```bash
+export DATABASE_URL=postgres://user:password@localhost:5432/foodbridge
+python manage.py migrate
+```
+
 ### Demo data
 
 ```bash
